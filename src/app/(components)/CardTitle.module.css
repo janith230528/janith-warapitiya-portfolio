@@ -1,0 +1,113 @@
+:global(#section2 .portfolio-card) > .heading {
+  margin-bottom: var(--about-title-gap);
+}
+
+.heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+  text-align: center;
+  text-wrap: balance;
+  color: #dcc88c;
+}
+
+.heading::before, .heading::after {
+  content: "";
+  flex: 1 1 0;
+  min-width: 0.65em;
+  max-width: 7rem;
+  height: 1px;
+  background:
+    linear-gradient(90deg, transparent, #fff3cc, transparent) -50% 0 / 32% 100% no-repeat,
+    linear-gradient(90deg, #dcc88cc9, transparent);
+  transform-origin: left;
+}
+
+.heading::before {
+  transform: scaleX(-1);
+  transform-origin: center;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #dcc88c85;
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-reflection);
+}
+
+@supports (background-clip: text) {
+  .label {
+    background:
+      linear-gradient(110deg, transparent 35%, #fff9df 50%, transparent 65%) 160% 0 / 200% 100% no-repeat,
+      linear-gradient(100deg, #c9aa62, #f5e6b8, #dcc88c);
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  .label { color: CanvasText; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(.portfolio-card)[data-visible="true"] .heading::before,
+  :global(.portfolio-card)[data-visible="true"] .heading::after {
+    animation: extend 600ms ease-out 250ms backwards, streak 6s linear 850ms infinite;
+  }
+
+  :global(.portfolio-card)[data-visible="true"] .label {
+    animation: shimmer 1.3s ease-in-out 550ms;
+  }
+
+  .icon, .icon svg, .icon :global(.lucide-compass) path {
+    transition: transform 350ms ease, box-shadow 300ms ease;
+    transform-origin: center;
+  }
+
+  :global(.portfolio-card):is(:hover, :active) .icon {
+    transform: scale(1.06);
+    box-shadow: var(--glass-reflection), 0 0 14px #dcc88c50;
+  }
+
+  :global(.portfolio-card):is(:hover, :active) .icon :global(.lucide-user-round) {
+    transform: translateY(-2px);
+  }
+
+  :global(.portfolio-card):is(:hover, :active) .icon :global(.lucide-graduation-cap) {
+    transform: rotate(-12deg);
+  }
+
+  :global(.portfolio-card):is(:hover, :active) .icon :global(.lucide-users-round) {
+    animation: pulse 650ms ease-in-out;
+  }
+
+  :global(.portfolio-card):is(:hover, :active) .icon :global(.lucide-compass) path {
+    transform: rotate(65deg);
+  }
+}
+
+@keyframes extend {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes streak {
+  from { background-position: -50% 0, 0 0; }
+  35%, 100% { background-position: 150% 0, 0 0; }
+}
+
+@keyframes shimmer {
+  to { background-position: -60% 0, 0 0; }
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.15); }
+}

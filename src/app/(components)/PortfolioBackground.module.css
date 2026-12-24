@@ -1,0 +1,60 @@
+.sky, .sky::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sky { position: fixed; z-index: -1; overflow: hidden; }
+.sky::before {
+  content: "";
+  inset: -20%;
+  background: radial-gradient(ellipse at 20% 55%, #006aff29, transparent 42%),
+              radial-gradient(ellipse at 80% 40%, #00d5ff1a, transparent 38%);
+}
+
+.sky i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  opacity: 0.45;
+}
+
+.sky i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  translate: var(--push, 0px 0px);
+  transition: translate 280ms ease-out;
+  background: #a5eaff;
+  box-shadow: 0 0 6px #00a0ff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky::before { animation: lighting 12s ease-in-out infinite alternate; }
+  .sky i { animation: drift 12s ease-in-out infinite alternate; }
+  .sky span {
+    position: absolute;
+    left: 33%;
+    top: calc(var(--navbar-height) + 4%);
+    width: clamp(4rem, 17vw, 7rem);
+    height: 1px;
+    background: linear-gradient(90deg, #c7f6ff, transparent);
+    animation: meteor 14s linear infinite;
+    opacity: 0;
+  }
+  .sky span + span { left: 95%; top: 24%; animation-delay: 7s; }
+}
+
+@keyframes lighting { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
+@keyframes drift { to { transform: translate(20px, -65px); opacity: 0.1; } }
+@keyframes meteor {
+  0% { transform: rotate(-32deg); opacity: 0; }
+  2% { opacity: 0.85; }
+  8%, 100% { transform: translate(-30vw, 19vw) rotate(-32deg); opacity: 0; }
+}
+
+@media (max-width: 767px) {
+  .sky i:nth-child(even) { display: none; }
+}

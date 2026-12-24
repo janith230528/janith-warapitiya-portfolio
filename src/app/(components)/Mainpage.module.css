@@ -1,0 +1,605 @@
+
+/* ══════════════════════════════════════════════════
+   FADE-IN-UP  (text layers, icons, button)
+══════════════════════════════════════════════════ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fadein_up {
+  opacity: 0;
+  animation: fadeInUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.delay_3 { animation-delay: 0.95s; }
+
+@keyframes neonGlowFadeIn {
+  to { opacity: 1; }
+}
+
+.neon_glow_entrance {
+  opacity: 0;
+  animation: neonGlowFadeIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.95s forwards,
+             portraitSpectrum 18s ease-in-out infinite;
+}
+
+@keyframes portraitSpectrum {
+  0%, 100% { filter: hue-rotate(0deg); }
+  25% { filter: hue-rotate(65deg); }
+  50% { filter: hue-rotate(125deg); }
+  80% { filter: hue-rotate(-22deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fadein_up {
+    opacity: 1;
+    animation: none;
+  }
+
+  .neon_glow_entrance {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   SMOOTH NEON BLUE GLOW & BLUR LAYERS
+   Diffuse gradients behind the portrait
+══════════════════════════════════════════════════ */
+@keyframes neon_ambient_pulse {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.84;
+  }
+  100% {
+    transform: scale(1.04);
+    opacity: 0.96;
+  }
+}
+
+@keyframes neon_diffuse_pulse {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes neon_core_pulse {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.92;
+  }
+  100% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+
+/* 1. Deep wide ambient neon blur — soft atmospheric halo */
+.neon_ambient_glow {
+  position: absolute;
+  width: 76vmin;
+  height: 76vmin;
+  max-width: 760px;
+  max-height: 760px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 110, 255, 0.32) 0%,
+    rgba(2, 60, 210, 0.22) 25%,
+    rgba(4, 30, 150, 0.13) 50%,
+    rgba(4, 15, 80, 0.04) 72%,
+    rgba(4, 0, 26, 0) 100%
+  );
+  filter: blur(64px);
+  animation: neon_ambient_pulse 6.5s ease-in-out infinite alternate;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* 2. Saturated diffuse neon blue blur — main rich luminous aura */
+.neon_diffuse_glow {
+  position: absolute;
+  width: 52vmin;
+  height: 52vmin;
+  max-width: 560px;
+  max-height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 160, 255, 0.6) 0%,
+    rgba(0, 130, 255, 0.42) 25%,
+    rgba(10, 70, 230, 0.25) 50%,
+    rgba(6, 35, 160, 0.08) 72%,
+    rgba(4, 0, 26, 0) 100%
+  );
+  filter: blur(40px);
+  animation: neon_diffuse_pulse 4.8s ease-in-out infinite alternate;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* 3. High-intensity electric core glow — bright neon focal point */
+.neon_core_glow {
+  position: absolute;
+  width: 28vmin;
+  height: 28vmin;
+  max-width: 340px;
+  max-height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 230, 255, 0.82) 0%,
+    rgba(0, 175, 255, 0.68) 22%,
+    rgba(0, 125, 255, 0.38) 50%,
+    rgba(0, 80, 255, 0.1) 75%,
+    rgba(4, 0, 26, 0) 100%
+  );
+  filter: blur(22px);
+  animation: neon_core_pulse 3.5s ease-in-out infinite alternate;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+
+/* ══════════════════════════════════════════════════
+   SOCIAL ICONS — BLUE GLOW
+══════════════════════════════════════════════════ */
+.actions .download {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-reflection), var(--blue-border-glow);
+}
+
+.social_icon_btn {
+  --spotlight-radius: 48px;
+  --spotlight-center: currentColor;
+  --spotlight-color: currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--social-size, 2.75rem);
+  height: var(--social-size, 2.75rem);
+  border-radius: 9999px;
+  background: var(--glass-surface);
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  color: var(--brand);
+  box-shadow: var(--glass-reflection);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+
+
+.hero {
+  height: var(--hero-height, calc(100vh - var(--navbar-height)));
+  min-height: 29rem;
+  isolation: isolate;
+}
+
+.details, .status, .actions .download, .scroll {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.details {
+  position: absolute;
+  inset: 1.5rem var(--page-gutter) auto;
+  max-width: 72rem;
+  margin-inline: auto;
+  z-index: 40;
+  justify-content: space-between;
+  font-size: clamp(0.625rem, 2.8vw, 0.875rem);
+  color: #e5f7ff;
+}
+
+.status {
+  gap: 0.625rem;
+  white-space: nowrap;
+}
+
+.statusDot {
+  position: relative;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00ff88;
+  box-shadow: 0 0 8px #00ff8880;
+}
+
+.actions .download {
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: clamp(0.65rem, 1.3vw, 1.5rem);
+  font-size: clamp(0.7rem, 3vw, 0.875rem);
+  white-space: nowrap;
+}
+
+.scroll {
+  position: fixed;
+  bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 51;
+  min-height: 44px;
+  padding-inline: 0.75rem;
+  text-shadow: 0 1px 4px #04001a;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: #b9dcf4;
+}
+
+.scroll[data-up="true"] {
+  flex-direction: column-reverse;
+}
+
+.scroll[data-up="true"] span { transform: rotate(180deg); }
+
+.scroll:hover { color: #dcc88c; }
+
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .caption .roles { font-size: 3.4vw; }
+}
+
+@media (min-width: 768px) {
+  .portraitStage .firstName {
+    width: calc(50% - min(14vw, (var(--hero-height) - 2rem) * 0.14));
+  }
+
+  .portraitStage {
+    position: absolute;
+    inset: 0;
+    /* Limit the lift on short screens to keep the hair below the navbar. */
+    transform: translateY(calc(-1 * var(--portrait-lift)));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero {
+    --available-height: calc(100vh - var(--navbar-height));
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    /* Reserve room for the button, label, icons and their minimum gaps. */
+    --portrait-size: clamp(13rem, var(--available-height) - 17rem - var(--safe-bottom), min(86vw, 25rem));
+    height: auto;
+    min-height: var(--available-height);
+    --icon-gap: calc(3.75rem + var(--safe-bottom));
+    padding-bottom: var(--icon-gap);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* The label and its 0.5rem margin occupy part of the upper gap. */
+  .controls { gap: calc(var(--icon-gap) - 2rem); }
+  .socialLabel { line-height: 1.5rem; }
+
+  .details {
+    position: relative;
+    inset: auto;
+    flex-wrap: wrap;
+    margin: 0.6rem var(--page-gutter) 0;
+    font-size: clamp(0.5625rem, 2.5vw, 0.75rem);
+  }
+
+  .statusDot {
+    width: 0.55em;
+    height: 0.55em;
+  }
+
+  .details svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
+
+  .actions .download {
+    /* Four 2.75rem social icons and three 1rem gaps. */
+    width: 14rem;
+    font-size: 0.875rem;
+  }
+
+
+  @supports (height: 100dvh) {
+    .hero {
+      --available-height: calc(100dvh - var(--navbar-height));
+    }
+  }
+
+  .portraitStage {
+    position: relative;
+    height: var(--portrait-size);
+    /* The first 10% of the portrait is transparent above the hair. */
+    margin-top: calc(1rem - var(--portrait-size) * 0.1);
+  }
+
+  .firstName {
+    top: 37%;
+    width: calc(50% - var(--portrait-size) * 0.14);
+  }
+
+  .firstName h1 {
+    transform: translateY(-50%);
+  }
+
+  .portraitStage .roles {
+    font-size: min(4.1vw, 1.125rem);
+  }
+}
+
+.heroName {
+  --arrival: min(4vw, 40px);
+  --metal: #e5f7ff;
+  --edge: #7999b5;
+  --glow: #a4e4ff;
+  --shine-delay: 2.65s;
+  position: relative;
+  pointer-events: auto;
+  white-space: nowrap;
+  color: var(--metal);
+  text-shadow: 0 0.035em var(--edge), 0 2px 5px #000e, 0 5px 14px #000b;
+}
+
+.heroName[data-gold="true"] {
+  --arrival: max(-4vw, -40px);
+  --metal: #dcc88c;
+  --edge: #8a6e39;
+  --glow: #ffdd84;
+  --shine-delay: 2s;
+}
+
+.heroName > span {
+  position: relative;
+  display: inline-block;
+  --strength: 0;
+}
+
+/* Restore the Wa kerning lost when the two letters animate separately. */
+.heroName > span[data-letter="W"] { margin-right: -0.092em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroName > span {
+    animation: nameArrival 750ms cubic-bezier(.22, 1, .36, 1) calc(950ms + var(--index) * 32ms) backwards;
+    translate: 0 calc(-0.085em * var(--strength));
+    transition: translate 180ms ease-out;
+  }
+
+  .heroName > span::before, .heroName > span::after {
+    content: attr(data-letter);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    text-shadow: none;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .heroName > span::before {
+    background-image: linear-gradient(110deg, transparent 35%, #fff 50%, transparent 65%),
+                      linear-gradient(175deg, #fff7 20%, transparent 47%, #0002 57%, transparent 80%);
+    background-size: 300% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    animation: nameReflection 6s linear calc(var(--shine-delay) + var(--index) * 75ms) infinite backwards;
+  }
+
+  .heroName > span::after {
+    background-image: radial-gradient(circle at var(--light-x, 50%) var(--light-y, 50%), white, transparent 0.85em);
+    filter: drop-shadow(0 0 0.13em var(--glow));
+    opacity: var(--strength);
+    transition: opacity 180ms ease-out;
+  }
+}
+
+@keyframes nameArrival {
+  from { opacity: 0; transform: translateX(var(--arrival)); filter: blur(6px); }
+}
+
+@keyframes nameReflection {
+  from { background-position: 115% 0, 0 0; }
+  7%, 100% { background-position: -15% 0, 0 0; }
+}
+
+.portrait {
+  --portrait-fade: radial-gradient(ellipse 62% 60% at 50% 39%, #000 68%, transparent 100%);
+  -webkit-mask-image: var(--portrait-fade);
+  mask-image: var(--portrait-fade);
+  filter: drop-shadow(0 0 35px rgb(0 160 255 / 22%));
+}
+
+.roles {
+  display: grid;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  text-shadow: 0 2px 4px #04001a, 0 0 12px #00a0ff80, 0 0 24px #00a0ff40;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll span { transition: transform 300ms ease; }
+  .scroll svg { animation: descend 1.6s ease-in-out infinite; }
+  .statusDot { animation: pulse 1s ease-in-out infinite alternate; }
+  .statusDot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid #00ff88;
+    border-radius: inherit;
+    animation: statusRipple 2s ease-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portraitGroup {
+    transform: translate(calc(var(--x, 0) * min(2vw, 12px)), calc(var(--y, 0) * min(1.5vw, 8px)));
+    transition: transform 250ms ease-out;
+  }
+}
+
+@keyframes descend { 50% { transform: translateY(4px); } }
+@keyframes pulse { to { opacity: 0.6; transform: scale(0.85); } }
+@keyframes statusRipple { to { opacity: 0; transform: scale(2.8); } }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .neon_ambient_glow, .neon_diffuse_glow, .neon_core_glow { animation: none; }
+}
+
+
+
+.social_icon_btn[aria-label="LinkedIn"] { --brand: #0a66c2; }
+.social_icon_btn[aria-label="GitHub"] { --brand: #fff; }
+.social_icon_btn[aria-label="Facebook"] { --brand: #1877f2; }
+.social_icon_btn[aria-label="Gmail"] { --brand: #ea4335; }
+
+.social_icon_btn[aria-label]:is(:hover, :focus-visible, :active) {
+  color: var(--brand);
+  border-color: var(--brand);
+  box-shadow: var(--glass-reflection), 0 0 15px color-mix(in srgb, var(--brand) 62%, transparent),
+              inset 0 0 12px color-mix(in srgb, var(--brand) 30%, transparent);
+}
+
+.social_icon_btn::before {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--brand);
+  border-radius: 0.55rem;
+  background: #04001ad9;
+  backdrop-filter: blur(16px);
+  color: #e5f7ff;
+  font-size: 0.75rem;
+  z-index: 2;
+}
+
+.social_icon_btn:is(:hover, :focus-visible, :active)::before {
+  visibility: visible;
+  opacity: 1;
+}
+
+.socialLabel {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #dcc88c;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-size: 0.95rem;
+}
+
+.socialLabel::before, .socialLabel::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #00a0ff33, #00e5ff, #00a0ff33) 0 0 / 200% 100%;
+}
+.socialLabel::after { transform: scaleX(-1); }
+
+.actions .download {
+  width: 14rem;
+  overflow: hidden;
+  background: linear-gradient(115deg, transparent 38%, #fff3 50%, transparent 62%) 150% 0 / 300% 100% no-repeat,
+              var(--glass-surface);
+}
+.download::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(from var(--cv-angle, 0deg), transparent 64%, #00a0ff 86%, #00e5ff 98%, transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.download[data-state="started"] { color: #6ee7b7; box-shadow: var(--glass-reflection), 0 0 18px #34d39966; }
+.download[data-state="unavailable"] { color: #dcc88c; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .download { animation: shimmer 6s ease-in-out infinite; }
+  .download::before { animation: orbit 5s linear infinite; }
+  .download[data-state="idle"]:is(:hover, :focus-visible) svg { animation: dip 400ms ease; }
+  .download[data-state="loading"] svg { animation: spin 850ms linear infinite; }
+  .download:active { transform: scale(0.95); }
+  .social_icon_btn svg { transition: transform 250ms ease; }
+  .social_icon_btn:is(:hover, :focus-visible, :active) svg { transform: scale(1.12); }
+  .social_icon_btn::before { transition: opacity 200ms ease; }
+  .socialLabel::before, .socialLabel::after { animation: sweep 3s ease-in-out infinite alternate; }
+}
+
+@keyframes orbit { to { --cv-angle: 360deg; } }
+@keyframes shimmer {
+  0%, 75% { background-position: 150% 0, 0 0; }
+  100% { background-position: -50% 0, 0 0; }
+}
+@keyframes sweep { to { background-position: 100% 0; } }
+@keyframes dip { 50% { transform: translateY(3px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .portraitStage {
+    top: 2rem;
+    height: min(100% - 2rem, 98vw);
+    transform: none;
+  }
+  .portraitStage .firstName { width: 37%; }
+}
+
+@media (max-height: 480px) and (min-width: 560px) {
+  .hero {
+    height: auto;
+    min-height: calc(100dvh - var(--navbar-height));
+    padding-bottom: 1rem;
+    display: grid;
+    grid-template-columns: 55% 45%;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+  }
+  .hero .details {
+    position: static;
+    grid-column: 1 / -1;
+    width: auto;
+    margin: 0.5rem var(--page-gutter);
+    font-size: 0.75rem;
+  }
+  .hero .portraitStage {
+    position: relative;
+    inset: auto;
+    height: clamp(12rem, 60dvh, 19rem);
+    margin: 0;
+    transform: none;
+  }
+  .portraitStage h1 { font-size: 3.15vw; letter-spacing: 0.04em; }
+  .portraitStage .firstName { width: 41%; }
+  .hero .portraitGroup { bottom: 0; height: 100%; }
+  .hero .controls {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 0;
+  }
+  .controls .actions { order: 0; }
+  .hero .controlArea { position: static; padding: 0; }
+  .controls .actions .download { width: 14rem; }
+  .controls .socialLabel + div { gap: 1rem; }
+  .scroll { font-size: 0.625rem; }
+  .portraitStage .roles { font-size: min(2.5vw, 1rem); }
+}
+
+@media (min-width: 768px) and (min-height: 481px) and (max-height: 650px) {
+  .portraitStage .caption .roles { font-size: min(3vw, 4.5vh); }
+}

@@ -1,0 +1,309 @@
+.list { container-type: inline-size; position: relative; }
+
+.list .playback {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+}
+
+.row, .count { font-size: 0.95em; }
+
+.header {
+  display: grid;
+  margin-bottom: var(--about-title-gap);
+  grid-template-columns: 3.75rem minmax(0, 1fr) 3.75rem;
+  align-items: baseline;
+  column-gap: 0.5rem;
+}
+
+.header h3 { grid-column: 2; margin-bottom: 0; }
+
+.count {
+  justify-self: end;
+  white-space: nowrap;
+  color: #ffffff99;
+  font-variant-numeric: tabular-nums;
+}
+
+.count strong { display: inline-block; color: #dcc88c; }
+
+@container (max-width: 21rem) {
+  .header h3 { grid-column: 1 / -1; grid-row: 2; }
+  .count { grid-column: 1 / -1; min-height: 40px; }
+}
+
+.carousel {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+
+/* Overlap slides so the tallest one reserves space even while inactive. */
+.stage {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1;
+  /* Clip sliding content at the sides without cutting off the icon glow. */
+  overflow-x: clip;
+  overflow-y: visible;
+  touch-action: pan-y pinch-zoom;
+}
+
+.row {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  text-align: center;
+}
+
+.row[aria-hidden="true"] { pointer-events: none; }
+.row[aria-hidden="false"] { z-index: 1; }
+.list .row h4 { color: white; text-wrap: balance; }
+.list .role {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  color: #dcc88c;
+  font-weight: 600;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  font-size: 0.9em;
+  width: 1.8em;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  color: #c4b5fd;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #b3eaff25, #04001a99);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 2px 4px #ffffff18, 0 0 10px #00a0ff30;
+}
+
+.gallery {
+  --thumbnail-height: min(44cqi, clamp(6rem, 24svh, 12rem));
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  gap: clamp(0.6rem, 3cqi, 2rem);
+  margin-top: auto;
+  padding-top: clamp(1rem, 2.75svh, 1.75rem);
+}
+
+.figure {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 17.5rem;
+  color: #bae6fd;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.figure figcaption {
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.thumbnail {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--thumbnail-height);
+  margin-bottom: 0.5rem;
+  border-radius: 0.75rem;
+}
+
+.thumbnail img {
+  box-sizing: border-box;
+  width: auto;
+  max-height: var(--thumbnail-height);
+  object-fit: contain;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.thumbnail img, .certificateImage {
+  border: 1px solid rgba(0, 160, 255, 0.5);
+  border-radius: 0.75rem;
+  box-shadow: var(--blue-border-glow);
+}
+
+.preview {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.preview[open] {
+  display: grid;
+  place-items: center;
+  cursor: zoom-out !important;
+}
+
+.preview::backdrop {
+  background: rgb(4 0 26 / 42%);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.preview img {
+  width: auto;
+  height: auto;
+  max-width: 94vw;
+  max-height: calc(100dvh - 8rem);
+  border-radius: 0.75rem;
+  cursor: default !important;
+}
+
+.preview button {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #7dd3fc88;
+  border-radius: 50%;
+  background: #ffffff14;
+  color: white;
+  cursor: pointer !important;
+}
+
+.preview button svg { pointer-events: none; }
+
+.linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 44px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #7dd3fc;
+}
+
+.linkedin:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 0.25em; }
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #cff5ff;
+  border: 1px solid #38bdf8aa;
+  background: linear-gradient(145deg, #b3eaff27, #04001a77);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 2px 4px #ffffff1a, 0 0 10px #00a0ff30;
+}
+
+.arrow:is(:hover, :focus-visible) { box-shadow: 0 0 18px #00a0ff80; }
+.dots {
+  grid-area: 2 / 2;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.dots button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 44px;
+}
+
+.dots button::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: #bae6fd66;
+}
+
+.dots button[aria-current]::before {
+  width: 28px;
+  background: #38bdf8;
+  box-shadow: 0 0 12px #00a0ff99;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dots button:has(.progress)::before { background: #38bdf84d; }
+  .progress {
+    position: absolute;
+    width: min(28px, 85%);
+    height: 8px;
+    border-radius: 99px;
+    background: #60eaff;
+    animation: fillDot linear both paused;
+    pointer-events: none;
+  }
+  [aria-roledescription="carousel"]:not(:has(dialog[open], :focus-visible)) .progress[data-running="true"] {
+    animation-play-state: running;
+  }
+}
+
+@keyframes fillDot {
+  from { clip-path: inset(0 100% 0 0 round 99px); }
+  to { clip-path: inset(0 0 0 0 round 99px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list .playback, .progress { display: none; }
+}
+
+@container (max-width: 38rem) {
+  .stage { grid-column: 1 / -1; }
+  .arrow { grid-row: 2; }
+  .dots button { width: 32px; }
+}
+
+.row:is(:hover, :active) .icon { box-shadow: 0 0 14px currentColor; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrow, .icon { transition: transform 200ms, box-shadow 200ms; }
+  .thumbnail img { transition: transform 200ms; }
+  .row:is(:hover, :active) .icon, .arrow:hover { transform: scale(1.07); }
+  .thumbnail:is(:hover, :focus-visible, :active) img { transform: scale(1.03); }
+  .dots button::before { transition: width 300ms, background 300ms, box-shadow 300ms; }
+  /* Restart the sequence when the card returns or a different slide becomes active. */
+  [data-visible="true"] > .list .row[aria-hidden="false"] {
+    --step: 150ms;
+  }
+  [data-visible="true"] > .list .row[aria-hidden="false"] :is(.role, h4, .issuer, .figure, .certificatePreview, figcaption, .linkedin) {
+    animation: rise 350ms ease-out calc(var(--step) * var(--order)) backwards;
+  }
+  .role { --order: 1; }
+  .row h4, .issuer { --order: 2; }
+  .figure, .certificatePreview { --order: 3; }
+  .figure:nth-child(2) { --order: 3.75; }
+  .figure figcaption { --order: 4; }
+  .figure:nth-child(2) figcaption { --order: 4.75; }
+  .linkedin { --order: 5.5; }
+
+  @media (max-width: 767.98px) {
+    [data-visible="true"] > .list .row[aria-hidden="false"] { --step: 100ms; }
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+}

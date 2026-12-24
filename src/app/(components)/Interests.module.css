@@ -1,0 +1,186 @@
+﻿.content {
+  --gap: 10px;
+  --duration: 50s;
+  --icon: 14px;
+  --spacing: 24px;
+  --step: 100ms;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .content { --gap: 12px; --duration: 45s; --icon: 15px; --spacing: 28px; --step: 150ms; }
+}
+@media (min-width: 1024px) {
+  .content { --gap: 16px; --duration: 40s; --icon: 16px; --spacing: 32px; }
+}
+
+.content h4 {
+  color: var(--gold);
+  font-size: 0.95em;
+  font-weight: 600;
+}
+
+.learning h4 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.learning h4::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6ee7b7;
+  box-shadow: 0 0 10px #6ee7b799;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.875rem;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 999px;
+  background: var(--glass-surface);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-reflection);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.badge svg { width: var(--icon); height: var(--icon); flex: none; }
+.badge span { color: #f1f5f9; }
+.learning .badge {
+  min-height: 44px;
+  border-color: #38bdf880;
+  box-shadow: var(--glass-reflection), 0 0 12px #00a0ff35;
+}
+
+.content .badge:is(:hover, :active) {
+  border-color: currentColor;
+  box-shadow: var(--glass-reflection), 0 0 12px color-mix(in srgb, currentColor 38%, transparent);
+}
+
+.row {
+  --direction: 1;
+  --order: 4;
+  --entrance-delay: calc((var(--order) + 1) * var(--step));
+  position: relative;
+  margin-top: var(--spacing);
+  padding-top: calc(var(--spacing) / 2);
+}
+
+.row + .row { margin-top: calc(var(--spacing) / 2); }
+.row[data-reverse="true"] { --direction: -1; --order: 6; }
+
+.row::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background:
+    linear-gradient(90deg, transparent, #80f5ff, transparent) -50% 0 / 30% 100% no-repeat,
+    linear-gradient(90deg, transparent, #00a0ff99, transparent);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  min-height: 44px;
+}
+
+.header h4 { grid-column: 2; }
+.header button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #bae6fd;
+  background: var(--glass-surface);
+  border: 1px solid #7dd3fc55;
+  box-shadow: var(--glass-reflection);
+}
+
+.header button:is(:hover, :focus-visible) { border-color: currentColor; }
+.window { container-type: inline-size; }
+.track { display: flex; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .window {
+    overflow: clip;
+    padding-block: 1rem;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  }
+  .track {
+    width: max-content;
+    animation: scroll var(--duration) linear calc(var(--entrance-delay) + 420ms) infinite backwards paused;
+  }
+  .row[data-reverse="true"] .track { animation-direction: reverse; }
+  .track .group {
+    flex: none;
+    min-width: 100cqi;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    padding-inline: calc(var(--gap) / 2);
+  }
+  .content[data-visible="true"] .window:not([data-dragging]) .track[data-paused="false"] {
+    animation-play-state: running;
+  }
+  .content .badge:is(:hover, :active) { transform: scale(1.05); }
+  .content[data-visible="true"] .learning h4 { animation: rise 350ms ease-out var(--step) backwards; }
+  .content[data-visible="true"] .learning h4::before { animation: pulse 2s ease-in-out infinite alternate; }
+  .content[data-visible="true"] .learning li {
+    --start: calc(2 * var(--step));
+    animation: rise 350ms ease-out var(--start) backwards,
+               float 4s ease-in-out calc(var(--start) + 350ms) infinite;
+  }
+  .content[data-visible="true"] .learning li + li { --start: calc(3 * var(--step)); }
+  .content[data-visible="true"] .row::before {
+    animation: expand 450ms ease-out calc(var(--order) * var(--step)) backwards,
+               sweep 6s linear infinite;
+  }
+  .content[data-visible="true"] .header {
+    animation: rise 350ms ease-out calc(var(--order) * var(--step)) backwards;
+  }
+  .content[data-visible="true"] .window {
+    animation: slide 420ms ease-out var(--entrance-delay) backwards;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .content[data-visible="true"] .window:not([data-dragging]):hover .track[data-paused="false"] {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header button, .track .group[aria-hidden] { display: none; }
+  .header { margin-bottom: 0.5rem; }
+  .track { justify-content: center; }
+}
+
+@keyframes scroll { to { transform: translateX(-50%); } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes slide { from { opacity: 0; transform: translateX(calc(14px * var(--direction))); } }
+@keyframes expand { from { transform: scaleX(0); } }
+@keyframes float { 50% { transform: translateY(-3px); } }
+@keyframes pulse { to { box-shadow: 0 0 14px #6ee7b7; } }
+@keyframes sweep {
+  from { background-position: -50% 0, 0 0; }
+  80%, 100% { background-position: 150% 0, 0 0; }
+}
