@@ -112,7 +112,7 @@ body::before {
   pointer-events: none;
   background:
     linear-gradient(#04001AD9, #04001AD9),
-    url(/bg.jpg) center / cover no-repeat;
+    var(--portfolio-background,none) center / cover no-repeat;
 }
 
 .font-lexend-deca {

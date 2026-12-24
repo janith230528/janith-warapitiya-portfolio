@@ -12,7 +12,7 @@ export default function EntryGrid({ entries, effect = 'project' }: { entries: Po
                 <RevealBlock glass effect={effect} index={index % 2} key={url || title} className={card}>
                     {image && (
                         <div className="relative mb-4 aspect-video overflow-hidden rounded-xl">
-                            <Image src={image} alt={title} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+                            <Image unoptimized src={image} alt={title} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
                         </div>
                     )}
                     <h3 className="text-center text-base font-semibold text-gold sm:text-[1.0625rem] lg:text-lg">

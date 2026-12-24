@@ -1,3 +1,7 @@
+import { PortfolioProvider } from "./(components)/PortfolioData";
+import PointerEffects from "./(components)/PointerEffects";
+import PortfolioBackground from "./(components)/PortfolioBackground";
+import Navbar from "./(components)/Navbar";
 import Achievements from "./(components)/Achievements";
 import About from "./(components)/About";
 import Skills from "./(components)/Skills";
@@ -9,9 +13,24 @@ import ScrollCue from "./(components)/ScrollCue";
 import Lastwork from "./(components)/Lastwork";
 import Mainpage from "./(components)/Mainpage";
 
-export default function Home() {
+export default async function Home() {
+  const endpoint =
+    process.env.PORTFOLIO_API_URL || "http://localhost:5000/api/v1/portfolio";
+  const res = await fetch(endpoint, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(20000),
+  }).catch(() => null);
+  if (!res?.ok)
+    return (
+      <main className="p-12 text-center">
+        Portfolio temporarily unavailable. Please try again shortly.
+      </main>
+    );
+  const data = await res.json();
   return (
-    <>
+    <PortfolioProvider data={data}>
+      <PortfolioBackground />
+      <Navbar />
       <Mainpage />
       <Achievements />
       <main>
@@ -24,6 +43,7 @@ export default function Home() {
       </main>
       <Footer />
       <ScrollCue />
-    </>
+      <PointerEffects />
+    </PortfolioProvider>
   );
 }

@@ -1,0 +1,312 @@
+.studio .library {
+  margin: 16px 0;
+  min-width: 0;
+}
+.studio .libBar,
+.studio .fileActions,
+.studio .assetField > div:first-of-type {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+}
+.studio .libBar select,
+.studio .libBar input:not([type="checkbox"]) {
+  flex: 1;
+  min-width: 120px;
+}
+.libBar b {
+  margin-right: auto;
+}
+.studio .drop {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  border: 1px dashed #64c3ff88;
+  border-radius: 16px;
+  padding: 24px 12px;
+  background: #64c3ff0a;
+  color: #87d6ff;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.drop:focus-within {
+  outline: 2px solid #64c3ff;
+}
+.files {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+}
+.files article {
+  border: 1px solid #ffffff1a;
+  min-width: 0;
+  padding: 12px;
+  background: #131a31;
+  border-radius: 14px;
+}
+.files b {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.picture {
+  height: 110px;
+  display: grid;
+  place-items: center;
+  background: #060a1c;
+  border-radius: 8px;
+  color: #dcc88c;
+  margin-bottom: 8px;
+}
+.picture img {
+  height: 110px;
+  object-fit: contain;
+}
+.studio .fileActions :is(a, button) {
+  padding: 5px;
+  color: #8aceff;
+  font-size: 12px;
+}
+.studio .fileActions .danger {
+  color: #ffadbc;
+}
+.studio .fileActions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.studio .assetField {
+  min-width: 0;
+}
+.assetField img {
+  height: 50px;
+  object-fit: contain;
+}
+.assetField .files {
+  max-height: 320px;
+  overflow: auto;
+}
+.files.rows {
+  grid-template-columns: 1fr;
+}
+.studio .library [role="status"] {
+  color: #f3d895;
+  padding: 10px;
+}
+@media (min-width: 760px) {
+  .files.rows article {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+  }
+  .files.rows .picture,
+  .files.rows img {
+    height: 52px;
+  }
+}
+.library .capacity {
+  display: grid;
+  grid-template-columns: 1fr minmax(125px, 200px);
+  align-items: center;
+  gap: 12px;
+}
+.library .capacity h2 {
+  margin: 6px 0;
+}
+.capacity label {
+  font-size: 12px;
+  color: #adc0dc;
+}
+.library .bar {
+  grid-column: 1/-1;
+  overflow-wrap: anywhere;
+  margin: 10px 0;
+}
+.library progress {
+  width: 100%;
+  accent-color: #56d8bb;
+  height: 10px;
+  display: block;
+  margin: 8px 0;
+}
+.studio .library button[aria-pressed="true"] {
+  color: #85ceff;
+  background: #188fec26;
+}
+.folders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+  gap: 9px;
+}
+.studio .folders button {
+  border: 1px solid #56b5ff33;
+  background: #162039;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.folders small {
+  margin-left: auto;
+}
+.folders svg {
+  color: #e5ca8b;
+}
+.studio .library .crumbs {
+  gap: 0;
+  color: #dcc88c;
+}
+.studio .library .cropPick {
+  cursor: pointer;
+  color: #84cfff;
+  display: block;
+  text-align: center;
+  padding: 8px;
+  font-size: 13px;
+}
+.cropBox {
+  padding: 15px;
+  background: #0a1225;
+  border-radius: 15px;
+}
+.cropBox canvas {
+  display: block;
+  margin: 12px auto;
+  max-height: 35vh;
+  max-width: 100%;
+  object-fit: contain;
+}
+.cropBox label {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.studio .cropBox input[type="range"] {
+  padding: 0;
+  accent-color: #58c7ff;
+}
+.studio dialog.inspector .picture,
+.studio dialog.inspector .picture img {
+  height: 210px;
+  width: 100%;
+  object-fit: contain;
+}
+.inspector p {
+  margin: 17px 0;
+}
+.inspector small {
+  color: #dcc88c;
+}
+.inspector h2,
+.inspector p {
+  overflow-wrap: anywhere;
+}
+.inspector header {
+  justify-content: space-between;
+}
+.studio .files .fileActions {
+  gap: 3px;
+}
+.studio .files .fileActions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.studio .files .fileActions input {
+  accent-color: #65caff;
+}
+@media (max-width: 1100px) {
+  .library .files.rows article {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  .files.rows .fileActions {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 580px) {
+  .library .capacity {
+    grid-template-columns: 1fr;
+  }
+  .library .folders {
+    grid-template-columns: 1fr 1fr;
+  }
+  .studio .folders button {
+    gap: 5px;
+  }
+  .library .files.rows article {
+    display: grid;
+    align-items: center;
+    gap: 8px;
+  }
+  .library .files.rows .picture,
+  .library .files.rows .picture img {
+    height: 54px;
+  }
+  .studio .library .libBar {
+    gap: 4px;
+  }
+  .studio .library .libBar button {
+    font-size: 12px;
+  }
+}
+
+.studio .volunteerGallery .galleryRow {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--edge);
+}
+.studio .volunteerGallery .galleryRow img {
+  width: 100%;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #0a1022;
+}
+.studio .galleryActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.studio .galleryActions label {
+  margin-right: auto;
+}
+.studio .volunteerGallery .files img {
+  height: 110px;
+}
+.studio .volunteerGallery .library {
+  display: block;
+}
+.studio .volunteerGallery summary {
+  color: #84cfff;
+  cursor: pointer;
+  padding: 6px;
+}
+@media (max-width: 420px) {
+  .studio .volunteerGallery .galleryRow {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .studio .galleryActions button {
+    padding: 7px;
+  }
+}
+
+/* Keep visually hidden file controls out of the full-width form input layout. */
+.studio .library :is(.cropPick, .drop) {
+  position: relative;
+}
+.studio .library input.sr-only[type="file"] {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  inset: 0 auto auto 0;
+}
+.studio .cropPick:focus-within {
+  outline: 2px solid var(--blue);
+}
