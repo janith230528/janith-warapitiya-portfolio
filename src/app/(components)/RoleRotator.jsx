@@ -1,30 +1,25 @@
 'use client';
+import { usePortfolio } from './PortfolioData';
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import styles from './Mainpage.module.css';
 
-const roles = [
-    'Aspiring Full-stack Developer',
-    'Aspiring Mobile App Developer',
-    'Software Engineering Undergraduate',
-    'Graphic Designer',
-];
-
 const transitionMs = 600;
 const holdMs = 2500;
 
 export default function RoleRotator() {
+    const roles = usePortfolio().roles.map((r) => r.title);
     const [index, setIndex] = useState(0);
     const reducedMotion = useReducedMotion();
 
     useEffect(() => {
-        if (reducedMotion) return;
+        if (reducedMotion || roles.length < 2) return;
         const timer = setInterval(() => {
-            setIndex(current => (current + 1) % roles.length);
+            setIndex((current) => (current + 1) % roles.length);
         }, holdMs + transitionMs);
         return () => clearInterval(timer);
-    }, [reducedMotion]);
+    }, [reducedMotion, roles.length]);
 
     return (
         <p className={`${styles.roles} font-lexend-deca font-semibold text-[#e5f7ff]`}>

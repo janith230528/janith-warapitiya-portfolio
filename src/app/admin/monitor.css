@@ -1,0 +1,141 @@
+.studio .health,
+.monitorTop,
+.reading span,
+.pulse {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.studio .health,
+.monitorTop {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid #62bcff35;
+  background: #12315647;
+}
+.health > svg:first-child,
+.reading svg {
+  color: #64c3ff;
+}
+.health .pulse,
+.monitorTop small {
+  margin-left: auto;
+}
+.studio .pulse {
+  color: #68e2b9;
+  font-size: 13px;
+}
+.studio .pulse.warn {
+  color: #edc677;
+}
+.studio .pulse.bad {
+  color: #ff91a1;
+}
+.pulse:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+.monitor .readings,
+.monitor .trends {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 18px 0;
+}
+.monitor .trends {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.reading {
+  position: relative;
+}
+.reading span {
+  color: #c4d4ef;
+  font-size: 13px;
+}
+.monitor strong {
+  display: block;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 550;
+  margin: 9px 0;
+  letter-spacing: -0.03em;
+}
+.reading i {
+  position: absolute;
+  top: 19px;
+  right: 16px;
+  width: 34px;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: conic-gradient(#5fcaff var(--fill), #ffffff19 0);
+  mask: radial-gradient(transparent 52%, black 55%);
+}
+.trend strong {
+  color: var(--ink);
+  font-size: 18px;
+}
+.trend svg {
+  width: 100%;
+  height: auto;
+}
+.trend small span {
+  float: right;
+}
+.monitor p {
+  font-size: 12px;
+}
+@media (max-width: 1100px) {
+  .monitor .readings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .monitor .trends {
+    grid-template-columns: 1fr;
+  }
+  .monitor .readings {
+    gap: 8px;
+  }
+  .monitor .reading {
+    padding: 12px;
+  }
+  .reading i {
+    display: none;
+  }
+  .reading span {
+    gap: 5px;
+  }
+  .monitor .reading strong {
+    font-size: 17px;
+  }
+  .monitor .reading:last-child {
+    grid-column: 1/-1;
+  }
+  .monitorTop small,
+  .health .pulse {
+    margin-left: 0;
+  }
+  .studio .health .pulse {
+    order: 3;
+    width: 100%;
+  }
+  .health svg:last-child {
+    margin-left: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulse:before {
+    animation: healthBeat 2s ease-in-out infinite;
+  }
+  @keyframes healthBeat {
+    50% {
+      opacity: 0.55;
+    }
+  }
+}

@@ -6,7 +6,6 @@ import Interests from './Interests';
 import InvolvementList from './InvolvementList';
 import { RevealBlock } from './ScrollReveal';
 
-const school = 'A/Mahasen National College, Rajanganaya';
 
 export default function About() {
     return (
@@ -19,7 +18,7 @@ export default function About() {
 
                 <RevealBlock glass effect="scale" className={card}>
                     <CardTitle title="Education" icon={GraduationCap} />
-                    <EducationTimeline school={school} />
+                    <EducationTimeline />
                 </RevealBlock>
 
                 <RevealBlock glass effect="scale" className={card + ' col-span-full'}>

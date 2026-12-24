@@ -1,41 +1,58 @@
+'use client';
+import { usePortfolio } from './PortfolioData';
 import WhatsAppIcon from './WhatsAppIcon';
-﻿import Image from 'next/image';
+import Image from 'next/image';
 import { ChevronRight, Clock3, MapPin } from 'lucide-react';
 import LocalTime from './LocalTime';
-import logo from '../../../public/logo.png';
 import { RevealBlock } from './ScrollReveal';
-import { contactEmail, SocialIcon, socialProfiles, whatsapp } from './SocialLinks';
+import { SocialIcon } from './SocialLinks';
 import styles from './Contact.module.css';
 
 const navLinks = [
-  { label: 'Home', href: '#section1' },
-  { label: 'About', href: '#section2' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Certifications', href: '#certifications' },
-  { label: 'Projects', href: '#section3' },
-  { label: 'Blogs', href: '#blogs' },
-  { label: 'Contact', href: '#contact' },
+    { label: 'Home', href: '#section1' },
+    { label: 'About', href: '#section2' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Certifications', href: '#certifications' },
+    { label: 'Projects', href: '#section3' },
+    { label: 'Blogs', href: '#blogs' },
+    { label: 'Contact', href: '#contact' },
 ];
 
 export default function Footer() {
+    const { profile, socialLinks: socialProfiles } = usePortfolio();
+    const { logo, email: contactEmail, whatsapp } = profile;
     return (
         <footer className={styles.footer + ' glass-card bg-zinc-900/80 pl-3.5 pr-[13px] md:px-8'}>
             <div className={styles.divider} aria-hidden="true" />
             <div className={styles.columns}>
                 <RevealBlock className={styles.brand}>
                     <a href="#section1" className={styles.logo} aria-label="Janith Warapitiya home">
-                        <Image src={logo} width={236} alt="" />
+                        <Image unoptimized height={110} src={logo || '/favicon.png'} width={236} alt="" />
                     </a>
                     <div className={styles.localInfo}>
-                        <a href="https://www.google.com/maps/search/?api=1&query=Nochchiyagama%2C+Sri+Lanka"
-                            target="_blank" rel="noopener noreferrer">
-                            <span data-magnetic className={styles.contactIcon + ' spotlight-card text-gold'} aria-hidden="true">
+                        <a
+                            href={
+                                'https://www.google.com/maps/search/?api=1&query=' +
+                                encodeURIComponent(profile.city + ', ' + profile.country)
+                            }
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <span
+                                data-magnetic
+                                className={styles.contactIcon + ' spotlight-card text-gold'}
+                                aria-hidden="true"
+                            >
                                 <MapPin />
                             </span>
-                            Nochchiyagama, Sri Lanka
+                            {profile.city}, {profile.country}
                         </a>
                         <p>
-                            <span data-magnetic className={styles.contactIcon + ' spotlight-card text-gold'} aria-hidden="true">
+                            <span
+                                data-magnetic
+                                className={styles.contactIcon + ' spotlight-card text-gold'}
+                                aria-hidden="true"
+                            >
                                 <Clock3 />
                             </span>
                             <span className="sr-only">Local time in Sri Lanka </span>
@@ -49,7 +66,10 @@ export default function Footer() {
                         <ul>
                             {navLinks.map(({ label, href }, index) => (
                                 <li key={href} style={{ '--order': index + 2 }}>
-                                    <a href={href}><ChevronRight size={14} aria-hidden="true" />{label}</a>
+                                    <a href={href}>
+                                        <ChevronRight size={14} aria-hidden="true" />
+                                        {label}
+                                    </a>
                                 </li>
                             ))}
                         </ul>
@@ -58,21 +78,48 @@ export default function Footer() {
                 <RevealBlock className={styles.connect} index={2}>
                     <h2>Get in Touch</h2>
                     <a href={'mailto:' + contactEmail}>
-                        <span>{contactEmail.split('@')[0]}<wbr />@{contactEmail.split('@')[1]}</span>
-                        <span data-magnetic className={styles.contactIcon + ' spotlight-card text-[#ea4335]'} aria-hidden="true">
+                        <span>
+                            {contactEmail.split('@')[0]}
+                            <wbr />@{contactEmail.split('@')[1]}
+                        </span>
+                        <span
+                            data-magnetic
+                            className={styles.contactIcon + ' spotlight-card text-[#ea4335]'}
+                            aria-hidden="true"
+                        >
                             <SocialIcon name="Gmail" />
                         </span>
                     </a>
-                    <a href={'https://wa.me/' + whatsapp.slice(1)} target="_blank" rel="noopener noreferrer">
-                        <span><span className="sr-only">WhatsApp </span>+94 70 389 1153</span>
-                        <span data-magnetic className={styles.contactIcon + ' spotlight-card text-emerald-300'} aria-hidden="true">
-                            <WhatsAppIcon />
-                        </span>
-                    </a>
+                    {whatsapp && (
+                        <a href={'https://wa.me/' + whatsapp.slice(1)} target="_blank" rel="noopener noreferrer">
+                            <span>
+                                <span className="sr-only">WhatsApp </span>
+                                {whatsapp}
+                            </span>
+                            <span
+                                data-magnetic
+                                className={styles.contactIcon + ' spotlight-card text-emerald-300'}
+                                aria-hidden="true"
+                            >
+                                <WhatsAppIcon />
+                            </span>
+                        </a>
+                    )}
                     {socialProfiles.map(({ name, href, color }, index) => (
-                        <a key={name} href={href} target="_blank" rel="noopener noreferrer" style={{ '--order': index + 4 }}>
+                        <a
+                            key={name}
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{ '--order': index + 4 }}
+                        >
                             <span>{href.replace(/^https:\/\/(www\.|web\.)?/, '').replace(/\/$/, '')}</span>
-                            <span data-magnetic className={styles.contactIcon + ' spotlight-card'} style={{ color }} aria-hidden="true">
+                            <span
+                                data-magnetic
+                                className={styles.contactIcon + ' spotlight-card'}
+                                style={{ color }}
+                                aria-hidden="true"
+                            >
                                 <SocialIcon name={name} />
                             </span>
                         </a>
@@ -80,8 +127,15 @@ export default function Footer() {
                 </RevealBlock>
             </div>
             <RevealBlock className={styles.credit} index={3}>
-                <p>&copy; {new Date().getFullYear()} Janith Warapitiya. All rights reserved.</p>
-                <p>Designed &amp; developed by <span className="text-gold">Janith Warapitiya</span></p>
+                <p>
+                    &copy; {new Date().getFullYear()} {profile.firstName} {profile.lastName}. All rights reserved.
+                </p>
+                <p>
+                    Designed &amp; developed by{' '}
+                    <span className="text-gold">
+                        {profile.firstName} {profile.lastName}
+                    </span>
+                </p>
             </RevealBlock>
         </footer>
     );

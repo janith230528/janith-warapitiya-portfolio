@@ -1,4 +1,5 @@
 'use client';
+import { usePortfolio } from './PortfolioData';
 
 import { useEffect, useState } from 'react';
 import { Check, Download, LoaderCircle, AlertCircle } from 'lucide-react';
@@ -12,6 +13,9 @@ const states = {
 };
 
 export default function DownloadCV() {
+    const {
+        profile: { cvUrl },
+    } = usePortfolio();
     const [state, setState] = useState('idle');
     const [Icon, label] = states[state];
 
@@ -25,7 +29,8 @@ export default function DownloadCV() {
         if (state !== 'idle') return;
         setState('loading');
         try {
-            const response = await fetch('/cv.pdf', { cache: 'no-cache' });
+            if (!cvUrl) throw Error('CV unavailable');
+            const response = await fetch(cvUrl, { cache: 'no-cache' });
             if (!response.ok) throw new Error('CV unavailable');
             const pdf = await response.blob();
             const header = await pdf.slice(0, 1024).text();
@@ -45,8 +50,13 @@ export default function DownloadCV() {
     }
 
     return (
-        <button type="button" onClick={download} aria-disabled={state !== 'idle'}
-            data-state={state} className={`blue-glow-button spotlight-card rounded-full font-semibold ${styles.download}`}>
+        <button
+            type="button"
+            onClick={download}
+            aria-disabled={state !== 'idle'}
+            data-state={state}
+            className={`blue-glow-button spotlight-card rounded-full font-semibold ${styles.download}`}
+        >
             <Icon size={18} aria-hidden="true" />
             <span role="status">{label}</span>
         </button>

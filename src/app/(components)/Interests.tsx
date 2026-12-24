@@ -1,42 +1,51 @@
-﻿'use client';
+'use client';
+import { usePortfolio } from './PortfolioData';
 
 import { useRef, useState } from 'react';
 import {
-    Brain, BrainCircuit, Clock, Cloud, CodeXml, Crown, GitFork, Layers, Lightbulb,
-    MessageCircle, Monitor, Palette, Pause, Play, RefreshCw, Smartphone, Sparkles,
-    UsersRound, type LucideIcon,
+    Brain,
+    BrainCircuit,
+    Clock,
+    Cloud,
+    CodeXml,
+    Crown,
+    GitFork,
+    Layers,
+    Lightbulb,
+    MessageCircle,
+    Monitor,
+    Palette,
+    Pause,
+    Play,
+    RefreshCw,
+    Smartphone,
+    Sparkles,
+    UsersRound,
+    type LucideIcon,
 } from 'lucide-react';
 import { useReveal } from './ScrollReveal';
 import styles from './Interests.module.css';
 
 type Item = [label: string, icon: LucideIcon, color: string];
 
-const learning: Item[] = [
-    ['Full-stack web development', Monitor, '#7dd3fc'],
-    ['Mobile app development', Smartphone, '#6ee7b7'],
-];
-
-const interests: Item[] = [
-    ['Software engineering', CodeXml, '#7dd3fc'],
-    ['Full-stack web development', Layers, '#c4b5fd'],
-    ['Mobile app development', Smartphone, '#6ee7b7'],
-    ['AI & machine learning', BrainCircuit, '#f9a8d4'],
-    ['Cloud computing', Cloud, '#67e8f9'],
-    ['Graphic design', Palette, '#fcd98d'],
-    ['Open source', GitFork, '#86efac'],
-];
-
-const skills: Item[] = [
-    ['Problem solving', Lightbulb, '#fcd98d'],
-    ['Teamwork', UsersRound, '#67e8f9'],
-    ['Communication', MessageCircle, '#7dd3fc'],
-    ['Critical thinking', Brain, '#c4b5fd'],
-    ['Adaptability', RefreshCw, '#6ee7b7'],
-    ['Time management', Clock, '#fda4af'],
-    ['Creativity', Sparkles, '#f9a8d4'],
-    ['Leadership', Crown, '#dcc88c'],
-];
-
+const icons: Record<string, LucideIcon> = {
+    Brain,
+    BrainCircuit,
+    Clock,
+    Cloud,
+    CodeXml,
+    Crown,
+    GitFork,
+    Layers,
+    Lightbulb,
+    MessageCircle,
+    Monitor,
+    Palette,
+    RefreshCw,
+    Smartphone,
+    Sparkles,
+    UsersRound,
+};
 function Badges({ items, copy = false }: { items: Item[]; copy?: boolean }) {
     return (
         <ul className={styles.group} aria-hidden={copy || undefined}>
@@ -67,42 +76,47 @@ function MovingRow({ title, items, reverse = false }: { title: string; items: It
         if (!timing) return;
         const duration = Number(timing.duration);
         const delay = timing.delay ?? 0;
-        const delta = pixels * duration / (el.offsetWidth / 2);
+        const delta = (pixels * duration) / (el.offsetWidth / 2);
         const time = Math.max(0, Number(animation.currentTime) - delay) + (reverse ? delta : -delta);
-        animation.currentTime = delay + ((time % duration) + duration) % duration;
+        animation.currentTime = delay + (((time % duration) + duration) % duration);
     }
 
     return (
         <div className={styles.row} data-reverse={reverse}>
             <div className={styles.header}>
                 <h4>{title}</h4>
-                <button type="button" aria-label={(paused ? 'Play ' : 'Pause ') + title}
+                <button
+                    type="button"
+                    aria-label={(paused ? 'Play ' : 'Pause ') + title}
                     onClick={() => setPaused(!paused)}
-                    onKeyDown={event => {
+                    onKeyDown={(event) => {
                         if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
                         event.preventDefault();
                         setPaused(true);
                         shift(event.key === 'ArrowRight' ? -120 : 120);
-                    }}>
+                    }}
+                >
                     <Control size={15} aria-hidden="true" />
                 </button>
             </div>
-            <div className={styles.window}
-                onPointerDown={event => {
+            <div
+                className={styles.window}
+                onPointerDown={(event) => {
                     if (!event.isPrimary || event.button !== 0) return;
                     event.currentTarget.setPointerCapture(event.pointerId);
                     dragX.current = event.clientX;
                     event.currentTarget.dataset.dragging = 'true';
                 }}
-                onPointerMove={event => {
+                onPointerMove={(event) => {
                     if (!event.isPrimary || dragX.current === null) return;
                     shift(event.clientX - dragX.current);
                     dragX.current = event.clientX;
                 }}
-                onLostPointerCapture={event => {
+                onLostPointerCapture={(event) => {
                     dragX.current = null;
                     delete event.currentTarget.dataset.dragging;
-                }}>
+                }}
+            >
                 <div className={styles.track} data-paused={paused} ref={track}>
                     <Badges items={items} />
                     <Badges items={items} copy />
@@ -113,6 +127,12 @@ function MovingRow({ title, items, reverse = false }: { title: string; items: It
 }
 
 export default function Interests() {
+    const data = usePortfolio().interests;
+    const group = (kind: string): Item[] =>
+        data.filter((r) => r.kind === kind).map((r) => [r.name, icons[r.icon] || Sparkles, r.color || '#7dd3fc']);
+    const learning = group('LEARNING'),
+        interests = group('INTEREST'),
+        skills = group('SOFT_SKILL');
     const { visible } = useReveal();
     return (
         <div className={styles.content} data-visible={visible}>
