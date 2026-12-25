@@ -1,4 +1,5 @@
 'use client';
+import { useMode } from './PortfolioMode';
 import { usePortfolio } from './PortfolioData';
 
 import { useRef, useState } from 'react';
@@ -48,7 +49,7 @@ const icons: Record<string, LucideIcon> = {
 };
 function Badges({ items, copy = false }: { items: Item[]; copy?: boolean }) {
     return (
-        <ul className={styles.group} aria-hidden={copy || undefined}>
+        <ul data-reveal-row="" className={styles.group} aria-hidden={copy || undefined}>
             {items.map(([label, Icon, color]) => (
                 <li key={label}>
                     <span data-magnetic className={styles.badge + ' spotlight-card'} style={{ color }}>
@@ -65,6 +66,14 @@ function MovingRow({ title, items, reverse = false }: { title: string; items: It
     const [paused, setPaused] = useState(false);
     const track = useRef<HTMLDivElement>(null);
     const dragX = useRef<number | null>(null);
+    const { creative } = useMode();
+    if (!creative)
+        return (
+            <div className="interest-row">
+                <h4 data-reveal-row="">{title}</h4>
+                <Badges items={items} />
+            </div>
+        );
     const Control = paused ? Play : Pause;
 
     // Seek within the CSS loop so swiping and resuming share the same position.
@@ -137,7 +146,7 @@ export default function Interests() {
     return (
         <div className={styles.content} data-visible={visible}>
             <div className={styles.learning}>
-                <h4>Currently Learning</h4>
+                <h4 data-reveal-row="">Currently Learning</h4>
                 <Badges items={learning} />
             </div>
             <MovingRow title="Areas of Interest" items={interests} />

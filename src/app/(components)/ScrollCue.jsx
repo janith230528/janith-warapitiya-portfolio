@@ -13,7 +13,7 @@ export default function ScrollCue() {
         return () => window.removeEventListener("scroll", update);
     }, []);
     return (
-        <a href={backToTop ? "#section1" : "#section2"} className={stylecss.scroll} data-up={backToTop}>
+        <a aria-label={backToTop ? "Back to Top" : "Scroll Down"} href={backToTop ? "#section1" : "#section2"} className={stylecss.scroll} data-up={backToTop}>
             {backToTop ? "Back to Top" : "Scroll Down"}
             <span><ChevronsDown size={20} aria-hidden="true" /></span>
         </a>

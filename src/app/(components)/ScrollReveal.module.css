@@ -38,3 +38,9 @@
   from { clip-path: inset(0 100% 0 0); transform: scale(1.1); }
   to { clip-path: inset(0); transform: scale(1); }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-mode="professional"]) .heading[data-visible="true"] > div {
+    animation: expand var(--reveal-duration) ease-out var(--reveal-step) backwards !important;
+  }
+}

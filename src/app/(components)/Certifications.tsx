@@ -1,9 +1,10 @@
 'use client';
+import { useStaticMotion } from './PortfolioMode';
 import { usePortfolio } from './PortfolioData';
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { BadgeCheck, ChevronLeft, ChevronRight, ExternalLink, FileText, X } from 'lucide-react';
 import { card, PortfolioSection } from './PortfolioSection';
 import { RevealBlock } from './ScrollReveal';
@@ -17,7 +18,7 @@ function CertificateCarousel() {
     const { certifications } = usePortfolio();
     const total = certifications.length;
     const [{ current, direction }, setSlide] = useState({ current: 0, direction: 1 });
-    const reduced = useReducedMotion();
+    const reduced = useStaticMotion();
     const dialog = useRef<HTMLDialogElement>(null);
     const touch = useRef<{ x: number; y: number } | null>(null);
     const item = certifications[current];
@@ -53,7 +54,7 @@ function CertificateCarousel() {
                         key={current}
                         initial={reduced ? false : { opacity: 0, y: 5 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.25 }}
+                        transition={{ duration: reduced ? 0 : 0.25 }}
                     >
                         {format(current + 1)}
                     </motion.strong>{' '}
@@ -96,7 +97,7 @@ function CertificateCarousel() {
                             key={current}
                             className={styles.row}
                             aria-hidden={false}
-                            initial={{ opacity: 0, x: reduced ? 0 : direction * 72 }}
+                            initial={reduced ? false : { opacity: 0, x: direction * 72 }}
                             animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
                             variants={{
                                 leave: (step: number) => ({
@@ -109,18 +110,18 @@ function CertificateCarousel() {
                             exit="leave"
                             transition={{ duration: reduced ? 0 : 0.38, ease: 'easeOut' }}
                         >
-                            <h3 className={styles.role + ' ' + css.title}>
+                            <h3 data-reveal-row="" className={styles.role + ' ' + css.title}>
                                 <span className={styles.icon + ' spotlight-card'} data-magnetic aria-hidden="true">
                                     <BadgeCheck size="1em" strokeWidth={1.7} />
                                 </span>
                                 {item.title}
                             </h3>
-                            <p className={styles.issuer + ' text-slate-300'}>
+                            <p data-reveal-row="" className={styles.issuer + ' text-slate-300'}>
                                 Issued by <strong className="text-white">{item.issuer}</strong>
                             </p>
                             <button
                                 type="button"
-                                className={styles.certificatePreview + ' ' + css.preview}
+                                data-reveal-row="" className={styles.certificatePreview + ' ' + css.preview}
                                 aria-haspopup="dialog"
                                 aria-label={'Enlarge ' + item.title}
                                 onClick={() => dialog.current?.showModal()}
@@ -144,7 +145,7 @@ function CertificateCarousel() {
                                     />
                                 )}
                             </button>
-                            <div className={css.links}>
+                            <div data-reveal-row="" className={css.links}>
                                 {item.pdf && item.credential && (
                                     <a
                                         className={styles.linkedin}

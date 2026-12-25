@@ -26,18 +26,18 @@ export default function PersonalDetails() {
 
     return (
         <div className={styles.profile} data-visible={visible}>
-            <p className={styles.greeting}>
+            <p data-reveal-row="" className={styles.greeting}>
                 Hello, I’m{' '}
                 <strong>
                     {profile.firstName} {profile.lastName}
                 </strong>{' '}
                 <span aria-hidden="true">👋</span>
             </p>
-            <p className={styles.intro}>{profile.bio}</p>
+            <p data-reveal-row="" className={styles.intro}>{profile.bio}</p>
             <div className={styles.divider} aria-hidden="true" />
             <dl>
                 {details.map(({ icon: Icon, label, value, color }, index) => (
-                    <div key={label} className={styles.row} style={{ animationDelay: `${500 + index * 150}ms` }}>
+                    <div key={label} data-reveal-row="" className={styles.row} style={{ animationDelay: `${500 + index * 150}ms` }}>
                         <dt>
                             <span
                                 data-magnetic

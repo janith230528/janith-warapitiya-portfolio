@@ -603,3 +603,44 @@
 @media (min-width: 768px) and (min-height: 481px) and (max-height: 650px) {
   .portraitStage .caption .roles { font-size: min(3vw, 4.5vh); }
 }
+
+:global([data-mode=professional]) .fadein_up{opacity:1}
+:global([data-mode=professional]) .statusDot::after,
+:global([data-mode=professional]) .heroName > span::before,
+:global([data-mode=professional]) .heroName > span::after { display: none; }
+:global([data-mode=professional]) .heroName > span { translate: none; }
+:global([data-mode=professional]) .download:active,
+:global([data-mode=professional]) .social_icon_btn:hover svg { transform: none; }
+:global([data-mode=professional]) .actions .download { background: var(--glass-surface); }
+
+:global([data-mode="professional"]) .portraitStage .heroName > span {
+  text-shadow: 0 2px 4px #000b !important;
+}
+:global([data-mode="professional"]) .portraitStage .portrait {
+  filter: drop-shadow(0 0 24px rgb(0 160 255 / 5%));
+}
+
+/* Stagger the initial paint without moving the layout or replaying on a mode switch. */
+@keyframes pageEntry {
+  from { opacity: 0; translate: 0 8px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-mode="professional"][data-page-entry="true"]) :global(.glass-nav):has(+ .hero),
+  :global([data-mode="professional"][data-page-entry="true"]) :is(.fadein_up, .heroName, .caption, .scroll) {
+    animation: pageEntry 420ms ease-out var(--entry-delay, 0ms) backwards !important;
+  }
+
+  .details { --entry-delay: 80ms; }
+  .portraitGroup .fadein_up { --entry-delay: 160ms; }
+  .heroName[data-gold="true"] { --entry-delay: 240ms; }
+  .heroName[data-gold="false"] { --entry-delay: 320ms; }
+  .caption { --entry-delay: 420ms; }
+  .controls .actions { --entry-delay: 500ms; }
+  .controls .fadein_up:last-child { --entry-delay: 580ms; }
+  .scroll { --entry-delay: 660ms; }
+
+  :global([data-mode="creative"][data-page-entry="true"]) .scroll {
+    animation: pageEntry 500ms ease-out 1.9s backwards;
+  }
+}

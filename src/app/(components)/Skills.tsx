@@ -1,4 +1,5 @@
 'use client';
+import { useMode } from './PortfolioMode';
 import { usePortfolio } from './PortfolioData';
 
 import Image from 'next/image';
@@ -61,6 +62,7 @@ function setOrbitSpeed(orbit: HTMLElement, speed: number) {
 }
 
 function Orbit({ skills, active, category }: { skills: string[]; active: boolean; category: string }) {
+    const { creative } = useMode();
     const icons = usePortfolio().categories.find((c) => c.title === category)?.skills ?? [];
     return (
         <div
@@ -68,9 +70,9 @@ function Orbit({ skills, active, category }: { skills: string[]; active: boolean
             data-active={active}
             data-dense={skills.length > 5}
             aria-hidden={!active}
-            onPointerEnter={(event) => setOrbitSpeed(event.currentTarget, 0.25)}
-            onPointerLeave={(event) => setOrbitSpeed(event.currentTarget, 1)}
-            onPointerCancel={(event) => setOrbitSpeed(event.currentTarget, 1)}
+            onPointerEnter={creative ? (event) => setOrbitSpeed(event.currentTarget, 0.25) : undefined}
+            onPointerLeave={creative ? (event) => setOrbitSpeed(event.currentTarget, 1) : undefined}
+            onPointerCancel={creative ? (event) => setOrbitSpeed(event.currentTarget, 1) : undefined}
         >
             <Ring />
             <ul>

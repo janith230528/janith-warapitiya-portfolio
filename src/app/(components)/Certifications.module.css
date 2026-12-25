@@ -16,7 +16,7 @@
 }
 
 .preview {
-  cursor: zoom-in;
+  cursor: pointer;
   position: relative;
   display: block;
   width: min(94%, 36rem, max(18rem, (100svh - 29rem) * 1.36));

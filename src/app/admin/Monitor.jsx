@@ -1,3 +1,4 @@
+import { studioFetch } from "./session";
 import { useAlerts } from "./Alerts";
 import { useRef, useEffect, useState } from "react";
 import {
@@ -68,7 +69,7 @@ function Chart({ title, points, field, unit, color }) {
     </div>
   );
 }
-export default function Monitor({ token, url, summary, open, refresh }) {
+export default function Monitor({ url, summary, open, refresh }) {
   const [history, setHistory] = useState([]),
     [error, setError] = useState(""),
     [loading, setLoading] = useState(false);
@@ -81,8 +82,7 @@ export default function Monitor({ token, url, summary, open, refresh }) {
       active = true;
       setLoading(true);
       try {
-        const r = await fetch(url + "/monitor", {
-          headers: { Authorization: "Bearer " + token },
+        const r = await studioFetch(url + "/monitor", {
           cache: "no-store",
           signal: AbortSignal.any([
             controller.signal,
@@ -92,7 +92,7 @@ export default function Monitor({ token, url, summary, open, refresh }) {
         if (!r.ok)
           throw Error(
             r.status === 401
-              ? "Sign out and use the new admin key."
+              ? "Please sign in again."
               : "Monitor unavailable (" + r.status + ")",
           );
         const result = await r.json();
@@ -121,7 +121,7 @@ export default function Monitor({ token, url, summary, open, refresh }) {
       clearInterval(timer);
       document.removeEventListener("visibilitychange", update);
     };
-  }, [token, url, refresh]);
+  }, [url, refresh]);
   const m = history.at(-1);
   const c = m?.connections,
     d = m?.db,

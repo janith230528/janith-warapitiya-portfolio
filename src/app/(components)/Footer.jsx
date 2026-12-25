@@ -26,11 +26,11 @@ export default function Footer() {
             <div className={styles.divider} aria-hidden="true" />
             <div className={styles.columns}>
                 <RevealBlock className={styles.brand}>
-                    <a href="#section1" className={styles.logo} aria-label="Janith Warapitiya home">
+                    <a data-reveal-row="" href="#section1" className={styles.logo} aria-label="Janith Warapitiya home">
                         <Image unoptimized height={110} src={logo || '/favicon.png'} width={236} alt="" />
                     </a>
                     <div className={styles.localInfo}>
-                        <a
+                        <a data-reveal-row=""
                             href={
                                 'https://www.google.com/maps/search/?api=1&query=' +
                                 encodeURIComponent(profile.city + ', ' + profile.country)
@@ -47,7 +47,7 @@ export default function Footer() {
                             </span>
                             {profile.city}, {profile.country}
                         </a>
-                        <p>
+                        <p data-reveal-row="">
                             <span
                                 data-magnetic
                                 className={styles.contactIcon + ' spotlight-card text-gold'}
@@ -62,11 +62,11 @@ export default function Footer() {
                 </RevealBlock>
                 <RevealBlock className={styles.quick} index={1}>
                     <nav aria-label="Footer navigation">
-                        <h2>Quick Links</h2>
+                        <h2 data-reveal-row="">Quick Links</h2>
                         <ul>
                             {navLinks.map(({ label, href }, index) => (
                                 <li key={href} style={{ '--order': index + 2 }}>
-                                    <a href={href}>
+                                    <a data-reveal-row="" href={href}>
                                         <ChevronRight size={14} aria-hidden="true" />
                                         {label}
                                     </a>
@@ -76,8 +76,8 @@ export default function Footer() {
                     </nav>
                 </RevealBlock>
                 <RevealBlock className={styles.connect} index={2}>
-                    <h2>Get in Touch</h2>
-                    <a href={'mailto:' + contactEmail}>
+                    <h2 data-reveal-row="">Get in Touch</h2>
+                    <a data-reveal-row="" href={'mailto:' + contactEmail}>
                         <span>
                             {contactEmail.split('@')[0]}
                             <wbr />@{contactEmail.split('@')[1]}
@@ -91,7 +91,7 @@ export default function Footer() {
                         </span>
                     </a>
                     {whatsapp && (
-                        <a href={'https://wa.me/' + whatsapp.slice(1)} target="_blank" rel="noopener noreferrer">
+                        <a data-reveal-row="" href={'https://wa.me/' + whatsapp.slice(1)} target="_blank" rel="noopener noreferrer">
                             <span>
                                 <span className="sr-only">WhatsApp </span>
                                 {whatsapp}
@@ -106,7 +106,7 @@ export default function Footer() {
                         </a>
                     )}
                     {socialProfiles.map(({ name, href, color }, index) => (
-                        <a
+                        <a data-reveal-row=""
                             key={name}
                             href={href}
                             target="_blank"
@@ -127,10 +127,10 @@ export default function Footer() {
                 </RevealBlock>
             </div>
             <RevealBlock className={styles.credit} index={3}>
-                <p>
+                <p data-reveal-row="">
                     &copy; {new Date().getFullYear()} {profile.firstName} {profile.lastName}. All rights reserved.
                 </p>
-                <p>
+                <p data-reveal-row="">
                     Designed &amp; developed by{' '}
                     <span className="text-gold">
                         {profile.firstName} {profile.lastName}

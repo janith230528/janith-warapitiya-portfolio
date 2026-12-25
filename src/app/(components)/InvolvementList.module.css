@@ -129,7 +129,7 @@
   max-height: var(--thumbnail-height);
   object-fit: contain;
   height: auto;
-  cursor: zoom-in;
+  cursor: pointer;
 }
 
 .thumbnail img, .certificateImage {
@@ -154,7 +154,7 @@
 .preview[open] {
   display: grid;
   place-items: center;
-  cursor: zoom-out !important;
+  cursor: pointer !important;
 }
 
 .preview::backdrop {
@@ -307,3 +307,4 @@
 @keyframes rise {
   from { opacity: 0; transform: translateY(8px); }
 }
+

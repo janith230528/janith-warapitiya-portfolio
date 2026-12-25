@@ -101,3 +101,8 @@
   50%, 100% { background-position: 0 150%; }
 }
 
+
+
+:global([data-mode="professional"]) .timeline { --blue: #64b5f6; }
+:global([data-mode="professional"]) .entry::after { display: none; }
+:global([data-mode="professional"]) .institution { color: var(--reading-secondary); }

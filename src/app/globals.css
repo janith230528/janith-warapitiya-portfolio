@@ -104,15 +104,12 @@ body {
   line-height: 1.6;
 }
 
-body::before {
-  content: '';
+body:has(.portfolio-root[data-mode="professional"])::before {
+  content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    linear-gradient(#04001AD9, #04001AD9),
-    var(--portfolio-background,none) center / cover no-repeat;
 }
 
 .font-lexend-deca {
@@ -384,7 +381,12 @@ html:has(dialog[open]), body:has(dialog[open]) {
 
 .pointer-cursor.interactive { color: #dcc88c; }
 
+.pointer-cursor .cursor-hand,
+.pointer-cursor.interactive .cursor-arrow { display: none; }
+.pointer-cursor.interactive .cursor-hand { display: inline; }
+
 .pointer-cursor svg {
+  overflow: visible;
   position: absolute;
   top: -2px;
   left: -2px;

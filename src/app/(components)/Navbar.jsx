@@ -1,9 +1,10 @@
 'use client';
+import { ModeToggle, useMode, useStaticMotion } from './PortfolioMode';
 import { usePortfolio } from './PortfolioData';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import {
     BadgeCheck,
     BookOpenText,
@@ -40,13 +41,14 @@ function NavItem({ link: { label, href, icon: Icon }, active, onSelect }) {
     const [hovered, setHovered] = useState(false);
     const [focused, setFocused] = useState(false);
     const [pressed, setPressed] = useState(false);
-    const reducedMotion = useReducedMotion();
+    const reducedMotion = useStaticMotion();
     const [ready, setReady] = useState(false);
     const entranceDelay = onSelect ? 320 : 620;
     useEffect(() => {
+        if (reducedMotion) return;
         const timer = setTimeout(() => setReady(true), entranceDelay);
         return () => clearTimeout(timer);
-    }, [entranceDelay]);
+    }, [entranceDelay, reducedMotion]);
     const expanded = (active && (ready || reducedMotion)) || hovered || focused || pressed;
 
     return (
@@ -106,23 +108,17 @@ function NavItem({ link: { label, href, icon: Icon }, active, onSelect }) {
 }
 
 export default function Navbar() {
+    const { creative } = useMode();
     const {
-        profile: { logo, background },
+        profile: { logo },
     } = usePortfolio();
-    useEffect(() => {
-        if (background)
-            document.body.style.setProperty('--portfolio-background', 'url(' + JSON.stringify(background) + ')');
-        return () => {
-            document.body.style.removeProperty('--portfolio-background');
-        };
-    }, [background]);
-    const [menuOpen, setMenuOpen] = useState(false);
+const [menuOpen, setMenuOpen] = useState(false);
     const [activeHref, setActiveHref] = useState('#section1');
     const nav = useRef(null);
     const toggle = useRef(null);
     const [compact, setCompact] = useState(false);
     const scrollProgress = useMotionValue(0);
-    const shouldReduceMotion = useReducedMotion();
+    const shouldReduceMotion = useStaticMotion();
     const smoothProgress = useSpring(scrollProgress, {
         stiffness: 500,
         damping: 45,
@@ -164,7 +160,7 @@ export default function Navbar() {
             const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
             setCompact(window.scrollY > 48);
             const value = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-            scrollProgress.set(Math.min(1, Math.max(0, value)));
+            if (creative) scrollProgress.set(Math.min(1, Math.max(0, value)));
 
             const lastLink = navLinks[navLinks.length - 1];
             if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
@@ -198,7 +194,7 @@ export default function Navbar() {
             window.removeEventListener('resize', updateProgress);
             resizeObserver.disconnect();
         };
-    }, [scrollProgress]);
+    }, [scrollProgress, creative]);
 
     return (
         <nav
@@ -231,7 +227,7 @@ export default function Navbar() {
                 href="#section1"
                 data-magnetic
                 onClick={() => setMenuOpen(false)}
-                aria-label="Janith Warapitiya home"
+                aria-label="Portfolio home"
                 className="nav-logo -ml-1.5 md:ml-0 flex-shrink-0"
                 style={{ '--logo-mask': 'url(' + (logo || '/favicon.png') + ')' }}
             >
@@ -259,6 +255,7 @@ export default function Navbar() {
                 ))}
             </ul>
 
+            <ModeToggle />
             <button
                 ref={toggle}
                 aria-controls={menuOpen ? 'mobile-navigation' : undefined}

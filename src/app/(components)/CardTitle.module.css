@@ -111,3 +111,8 @@
 @keyframes pulse {
   50% { transform: scale(1.15); }
 }
+
+:global([data-mode="professional"]) .heading .label {
+  background: none;
+  color: var(--gold);
+}
