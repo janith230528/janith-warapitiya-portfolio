@@ -304,3 +304,6 @@
 }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes sweep { 75%, 100% { background-position: 155% 0, 0 0; } }
+
+
+:global([data-mode="professional"]) .availability .divider { background: var(--reading-divider); }

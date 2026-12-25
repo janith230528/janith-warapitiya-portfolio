@@ -9,8 +9,8 @@ export default function Blogs() {
     return (
         <PortfolioSection id="blogs" title="Blogs">
             {blogs.length ? (
-                blogs.map((blog) => (
-                    <RevealBlock key={blog.id} glass effect="rise" className={card}>
+                blogs.map((blog, index) => (
+                    <RevealBlock key={blog.id} index={index % 2} glass effect="rise" className={card}>
                         {blog.image && (
                             <Image
                                 unoptimized

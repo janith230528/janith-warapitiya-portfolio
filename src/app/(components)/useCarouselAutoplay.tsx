@@ -1,15 +1,21 @@
 'use client';
+import { useStaticMotion } from './PortfolioMode';
 
 import { useEffect, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
+import { useInView } from 'framer-motion';
 import { Pause, Play } from 'lucide-react';
 import styles from './InvolvementList.module.css';
 
-export function useCarouselAutoplay(label: string, seconds: number, next: () => void,
-    controlClass = styles.arrow + ' ' + styles.playback) {
+export function useCarouselAutoplay(
+    label: string,
+    seconds: number,
+    next: () => void,
+    controlClass = styles.arrow + ' ' + styles.playback,
+) {
     const ref = useRef<HTMLDivElement>(null);
-    const visible = useInView(ref, { amount: 0.45 });
-    const reduced = useReducedMotion();
+    const reduced = useStaticMotion();
+    const inactive = useRef<HTMLDivElement>(null);
+    const visible = useInView(reduced ? inactive : ref, { amount: 0.45 });
     const [paused, setPaused] = useState(false);
     const [background, setBackground] = useState(true);
     const [hovered, setHovered] = useState(false);
@@ -17,6 +23,11 @@ export function useCarouselAutoplay(label: string, seconds: number, next: () => 
     const [reset, setReset] = useState(0);
 
     useEffect(() => {
+        if (reduced) {
+            setHovered(false);
+            setTouching(false);
+            return;
+        }
         const card = ref.current?.closest('.portfolio-card');
         if (!card) return;
         const sync = () => setBackground(document.hidden);
@@ -41,7 +52,7 @@ export function useCarouselAutoplay(label: string, seconds: number, next: () => 
             card.removeEventListener('touchend', end);
             card.removeEventListener('touchcancel', end);
         };
-    }, []);
+    }, [reduced]);
 
     const running = visible && !paused && !background && !hovered && !touching && !reduced;
     const Icon = paused ? Play : Pause;
@@ -49,19 +60,28 @@ export function useCarouselAutoplay(label: string, seconds: number, next: () => 
         ref,
         paused,
         running,
-        restart: () => setReset(value => value + 1),
+        restart: () => setReset((value) => value + 1),
         control: !reduced && (
-            <button type="button" className={controlClass + ' spotlight-card'}
-                data-magnetic aria-label={(paused ? 'Resume ' : 'Pause ') + label + ' autoplay'}
-                onClick={() => setPaused(value => !value)}>
+            <button
+                type="button"
+                className={controlClass + ' spotlight-card'}
+                data-magnetic
+                aria-label={(paused ? 'Resume ' : 'Pause ') + label + ' autoplay'}
+                onClick={() => setPaused((value) => !value)}
+            >
                 <Icon size={16} aria-hidden="true" />
             </button>
         ),
         // The progress fill doubles as the clock so pausing preserves the remaining time.
         progress: !reduced && (
-            <span key={reset} className={styles.progress} aria-hidden="true"
-                style={{ animationDuration: seconds + 's' }} data-running={running}
-                onAnimationEnd={next} />
+            <span
+                key={reset}
+                className={styles.progress}
+                aria-hidden="true"
+                style={{ animationDuration: seconds + 's' }}
+                data-running={running}
+                onAnimationEnd={next}
+            />
         ),
     };
 }

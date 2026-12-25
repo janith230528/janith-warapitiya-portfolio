@@ -13,7 +13,7 @@ export default function EducationTimeline() {
     return (
         <ol className={styles.timeline} data-visible={visible}>
             {education.map(({ icon: Icon, date, current, title, institution, badges }) => (
-                <li key={date} className={styles.entry} aria-current={current ? 'step' : undefined}>
+                <li data-reveal-row="" key={date} className={styles.entry} aria-current={current ? 'step' : undefined}>
                     <span aria-hidden="true" data-magnetic className={styles.node + ' spotlight-card'}>
                         <Icon size={18} strokeWidth={1.7} />
                     </span>

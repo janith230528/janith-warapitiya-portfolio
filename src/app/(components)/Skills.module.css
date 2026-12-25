@@ -401,3 +401,37 @@
 }
 @keyframes focus { from { opacity: 0; rotate: -14deg; filter: blur(5px); } }
 @keyframes rise { from { opacity: 0; translate: 0 8px; } }
+
+:global([data-mode=professional]) .top{justify-content:flex-end}
+:global([data-mode=professional]) .dots button{min-width:0}
+:global([data-mode=professional]) .dots{min-width:0}
+
+/* Reading Mode keeps the orbital geometry without the rotating highlights. */
+:global([data-mode="professional"]) .ring span,
+:global([data-mode="professional"]) .center::before {
+  display: none;
+}
+:global([data-mode="professional"]) .orbit {
+  transform: none;
+  --twist: 0deg;
+}
+:global([data-mode="professional"]) .ring circle {
+  filter: none;
+  stroke: #64b5f680;
+}
+:global([data-mode="professional"]) :is(.center, .logo) {
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-mode="professional"]) .explorer[data-visible="true"] .center {
+    animation: categoryFade var(--reveal-duration) ease-out backwards !important;
+  }
+  :global([data-mode="professional"]) .explorer[data-visible="true"] .orbit[data-active="true"] .node {
+    animation: categoryFade var(--reveal-duration) ease-out calc((var(--order) - 4) * var(--reveal-step)) backwards !important;
+  }
+  :global([data-mode="professional"]) .orbit[data-active="true"],
+  :global([data-mode="professional"]) .category {
+    animation: categoryFade 200ms ease-out !important;
+  }
+}
+@keyframes categoryFade { from { opacity: 0; } }

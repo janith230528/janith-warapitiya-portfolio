@@ -1,8 +1,9 @@
 'use client';
+import { useStaticMotion } from './PortfolioMode';
 import { usePortfolio } from './PortfolioData';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, HandHeart, Palette, X } from 'lucide-react';
 import styles from './InvolvementList.module.css';
@@ -13,7 +14,7 @@ function VolunteerImage({ src, caption }: { src: string; caption: string | null 
     const [open, setOpen] = useState(false);
 
     return (
-        <figure className={styles.figure}>
+        <figure data-reveal-row="" className={styles.figure}>
             <button
                 type="button"
                 className={styles.thumbnail}
@@ -67,7 +68,7 @@ const formatNumber = (value: number) => String(value).padStart(2, '0');
 export default function InvolvementList({ children }: { children: ReactNode }) {
     const [slide, setSlide] = useState({ current: 0, previous: -1, direction: 1 });
     const touch = useRef<{ x: number; y: number } | null>(null);
-    const reduced = useReducedMotion();
+    const reduced = useStaticMotion();
     const { current, previous, direction } = slide;
     const entries = usePortfolio().volunteering.map((v) => ({
         ...v,
@@ -109,7 +110,7 @@ export default function InvolvementList({ children }: { children: ReactNode }) {
                         key={current}
                         initial={reduced ? false : { opacity: 0, y: 5 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.25 }}
+                        transition={{ duration: reduced ? 0 : 0.25 }}
                     >
                         {formatNumber(current + 1)}
                     </motion.strong>{' '}
@@ -171,7 +172,7 @@ export default function InvolvementList({ children }: { children: ReactNode }) {
                                     ease: 'easeOut',
                                 }}
                             >
-                                <div className={styles.role}>
+                                <div data-reveal-row="" className={styles.role}>
                                     <span
                                         data-magnetic
                                         className={styles.icon + ' spotlight-card'}
@@ -181,7 +182,7 @@ export default function InvolvementList({ children }: { children: ReactNode }) {
                                     </span>
                                     {role}
                                 </div>
-                                <h4 className="font-semibold leading-snug">{organization}</h4>
+                                <h4 data-reveal-row="" className="font-semibold leading-snug">{organization}</h4>
                                 <div className={styles.gallery}>
                                     {images.map(({ src, caption }) => (
                                         <VolunteerImage key={src} src={src} caption={caption} />
@@ -189,7 +190,7 @@ export default function InvolvementList({ children }: { children: ReactNode }) {
                                 </div>
                                 {linkedin && (
                                     <a
-                                        className={styles.linkedin}
+                                        data-reveal-row="" className={styles.linkedin}
                                         href={linkedin}
                                         target="_blank"
                                         rel="noopener noreferrer"

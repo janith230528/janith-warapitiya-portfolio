@@ -3,7 +3,6 @@ import Image from "next/image";
 import { ArrowUp, ArrowDown, Trash2 } from "lucide-react";
 
 export default function VolunteerGallery({
-  token,
   images,
   setImages,
   uploading,
@@ -41,13 +40,7 @@ export default function VolunteerGallery({
         this device until you save. Removing a photo here keeps the file in the
         Media Library.
       </small>
-      <Library
-        token={token}
-        category="volunteering"
-        pick={add}
-        multiple
-        onBusy={onBusy}
-      />
+      <Library category="volunteering" pick={add} multiple onBusy={onBusy} />
       {images.map((photo, i) => (
         <div key={photo.id || photo.src} className="galleryRow">
           <Image

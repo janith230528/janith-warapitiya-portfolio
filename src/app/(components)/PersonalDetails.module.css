@@ -78,3 +78,7 @@
   80%, 100% { transform: translateX(335%); }
 }
 
+
+
+:global([data-mode="professional"]) .divider { background: var(--reading-divider); }
+:global([data-mode="professional"]) .profile .divider::after { display: none; }

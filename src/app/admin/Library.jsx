@@ -1,3 +1,4 @@
+import { api as base, studioFetch, authorizeUpload } from "./session";
 import { useContext } from "react";
 import { Pending } from "./Pending";
 import { useAlerts } from "./Alerts";
@@ -6,14 +7,12 @@ import Image from "next/image";
 import { Folder, FileText, Grid2X2, List, UploadCloud } from "lucide-react";
 import "./media.css";
 
-const api =
-  (process.env.NEXT_PUBLIC_ADMIN_API || "http://localhost:5000/api/v1/admin") +
-  "/media";
-async function call(token, path = "", method = "GET", body) {
-  const r = await fetch(api + path, {
+const api = base + "/media";
+async function call(path = "", method = "GET", body) {
+  const r = await studioFetch(api + path, {
     method,
     body,
-    headers: { Authorization: "Bearer " + token },
+
     cache: "no-store",
   });
   if (!r.ok)
@@ -40,15 +39,7 @@ const folders = {
 };
 const size = (n) =>
   n < 1048576 ? Math.ceil(n / 1024) + " KB" : (n / 1048576).toFixed(2) + " MiB";
-export function AssetField({
-  name,
-  model,
-  value,
-  label,
-  required,
-  token,
-  onUpdate,
-}) {
+export function AssetField({ name, model, value, label, required, onUpdate }) {
   const pending = useContext(Pending);
   const [link, set] = useState(value || ""),
     [picker, toggle] = useState(false);
@@ -103,15 +94,15 @@ export function AssetField({
           </button>
         )}
       </div>
-      {picker && <Library token={token} category={category} pick={choose} />}
+      {picker && <Library category={category} pick={choose} />}
     </fieldset>
   );
 }
-function sendFile(token, form, progress) {
+function sendFile(form, progress) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", api);
-    xhr.setRequestHeader("Authorization", "Bearer " + token);
+    authorizeUpload(xhr);
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) progress(Math.floor((e.loaded * 100) / e.total));
     };
@@ -130,7 +121,7 @@ function sendFile(token, form, progress) {
     xhr.send(form);
   });
 }
-function Thumb({ asset, token }) {
+function Thumb({ asset }) {
   const ref = useRef(null);
   const initial =
     asset.thumbnail || (!asset.mimeType.includes("pdf") && asset.url);
@@ -146,11 +137,10 @@ function Thumb({ asset, token }) {
         const pdf = asset.mimeType === "application/pdf";
         const path = pdf
           ? api + "/" + asset.id + "/thumbnail"
-          : (await call(token, "/" + asset.id + "/link")).url;
-        const r = await fetch(path, {
+          : (await call("/" + asset.id + "/link")).url;
+        const r = await (pdf ? studioFetch : fetch)(path, {
           signal: ctrl.signal,
           cache: "no-store",
-          headers: pdf ? { Authorization: "Bearer " + token } : {},
         });
         if (!r.ok) return;
         const data = await r.blob();
@@ -165,7 +155,7 @@ function Thumb({ asset, token }) {
       ctrl.abort();
       if (blob) URL.revokeObjectURL(blob);
     };
-  }, [asset.id, asset.mimeType, initial, token]);
+  }, [asset.id, asset.mimeType, initial]);
   return (
     <div className="picture" ref={ref}>
       {src ? (
@@ -284,7 +274,7 @@ function Crop({ file, save, cancel, pending }) {
     </div>
   );
 }
-function Inspector({ asset: a, close, token, crop, download }) {
+function Inspector({ asset: a, close, crop, download }) {
   const dialog = useRef(null);
   useEffect(() => {
     const d = dialog.current;
@@ -305,7 +295,7 @@ function Inspector({ asset: a, close, token, crop, download }) {
         </button>
       </header>
       <div className="fields">
-        <Thumb asset={a} token={token} />
+        <Thumb asset={a} />
         <h2>{a.fileName}</h2>
         {[
           ["Access", a.url ? "Public" : "Private"],
@@ -342,7 +332,6 @@ function Inspector({ asset: a, close, token, crop, download }) {
   );
 }
 export default function Library({
-  token,
   refresh,
   category,
   pick,
@@ -369,7 +358,7 @@ export default function Library({
   useEffect(() => {
     let live = true;
     budget(localStorage.getItem("mediaBudgetMiB") || "");
-    call(token)
+    call()
       .then((d) => {
         if (live) load(d);
       })
@@ -380,7 +369,7 @@ export default function Library({
     return () => {
       live = false;
     };
-  }, [token, refresh, notify]);
+  }, [refresh, notify]);
   async function run(fn) {
     if (busy) return;
     lock(true);
@@ -457,7 +446,7 @@ export default function Library({
         const body = new FormData();
         body.append("category", target);
         body.append("file", file);
-        const item = await sendFile(token, body, update);
+        const item = await sendFile(body, update);
 
         if (item.reused) duplicates++;
         else
@@ -510,7 +499,7 @@ export default function Library({
   );
   const candidates = items.filter((a) => trash || !a.used);
   async function getLink(a) {
-    return a.url || (await call(token, "/" + a.id + "/link")).url;
+    return a.url || (await call("/" + a.id + "/link")).url;
   }
   async function getBlob(a) {
     const r = await fetch(await getLink(a), { cache: "no-store" });
@@ -546,7 +535,6 @@ export default function Library({
       });
     return run(async () => {
       await call(
-        token,
         "",
         "PATCH",
         new Blob(
@@ -577,7 +565,7 @@ export default function Library({
       label: "Delete forever",
       action: () =>
         run(async () => {
-          await call(token, "/" + a.id + "?confirm=permanent", "DELETE");
+          await call("/" + a.id + "?confirm=permanent", "DELETE");
           load((d) => ({ ...d, items: d.items.filter((i) => i.id !== a.id) }));
           select([]);
           notify("Permanently deleted.");
@@ -844,7 +832,7 @@ export default function Library({
         <div className={rows ? "files rows" : "files"}>
           {items.map((a) => (
             <article key={a.id}>
-              <Thumb asset={a} token={token} />
+              <Thumb asset={a} />
               <div>
                 <b title={a.fileName}>{a.fileName}</b>
                 <small>
@@ -940,7 +928,6 @@ export default function Library({
       {info && (
         <Inspector
           asset={info}
-          token={token}
           close={() => inspect(null)}
           download={() => download(info)}
           crop={() => {

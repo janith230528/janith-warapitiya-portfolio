@@ -1,6 +1,6 @@
+import { cookies } from "next/headers";
 import { PortfolioProvider } from "./(components)/PortfolioData";
-import PointerEffects from "./(components)/PointerEffects";
-import PortfolioBackground from "./(components)/PortfolioBackground";
+import { PortfolioMode } from "./(components)/PortfolioMode";
 import Navbar from "./(components)/Navbar";
 import Achievements from "./(components)/Achievements";
 import About from "./(components)/About";
@@ -14,6 +14,8 @@ import Lastwork from "./(components)/Lastwork";
 import Mainpage from "./(components)/Mainpage";
 
 export default async function Home() {
+  const saved = cookies().get("portfolio-mode")?.value;
+  const initialMode = saved === "creative" || saved === "professional" ? saved : undefined;
   const endpoint =
     process.env.PORTFOLIO_API_URL || "http://localhost:5000/api/v1/portfolio";
   const res = await fetch(endpoint, {
@@ -29,21 +31,21 @@ export default async function Home() {
   const data = await res.json();
   return (
     <PortfolioProvider data={data}>
-      <PortfolioBackground />
-      <Navbar />
-      <Mainpage />
-      <Achievements />
-      <main>
-        <About />
-        <Skills />
-        <Certifications />
-        <Lastwork />
-        <Blogs />
-        <Contact />
-      </main>
-      <Footer />
-      <ScrollCue />
-      <PointerEffects />
+      <PortfolioMode initialMode={initialMode}>
+        <Navbar />
+        <Mainpage />
+        <Achievements />
+        <main>
+          <About />
+          <Skills />
+          <Certifications />
+          <Lastwork />
+          <Blogs />
+          <Contact />
+        </main>
+        <Footer />
+        <ScrollCue />
+      </PortfolioMode>
     </PortfolioProvider>
   );
 }

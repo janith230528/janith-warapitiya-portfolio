@@ -1,3 +1,4 @@
+import { authorizeUpload } from "./session";
 import { createContext, useEffect, useRef } from "react";
 
 export const Pending = createContext(null);
@@ -46,7 +47,7 @@ export function usePending() {
   return { stage, prepare, files: files.current };
 }
 
-export function sendEntry(url, token, method, form, notify, remove) {
+export function sendEntry(url, method, form, notify, remove) {
   const count = form.getAll("files").length;
   const status = (p) =>
     notify(
@@ -59,7 +60,7 @@ export function sendEntry(url, token, method, form, notify, remove) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open(method, url);
-    xhr.setRequestHeader("Authorization", "Bearer " + token);
+    authorizeUpload(xhr);
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) status(Math.floor((100 * e.loaded) / e.total));
     };

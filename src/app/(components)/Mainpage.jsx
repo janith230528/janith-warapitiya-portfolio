@@ -1,4 +1,5 @@
 'use client';
+import { useMode } from './PortfolioMode';
 import { usePortfolio } from './PortfolioData';
 
 import Image from 'next/image';
@@ -12,7 +13,9 @@ import { MapPin } from 'lucide-react';
 import LocalTime from './LocalTime';
 
 function HeroName({ children, id, gold = false }) {
+    const { creative } = useMode();
     function illuminate(event) {
+        if (!creative) return;
         const heading = event.currentTarget;
         const bounds = heading.getBoundingClientRect();
         const x = event.clientX - bounds.left;
@@ -58,6 +61,7 @@ function HeroName({ children, id, gold = false }) {
 }
 
 function Mainpage() {
+    const { creative } = useMode();
     const { profile } = usePortfolio();
     return (
         <>
@@ -76,26 +80,30 @@ function Mainpage() {
                 </div>
                 <div className={stylecss.portraitStage}>
                     {/* Smooth Neon Blue Glow Effect behind the person */}
-                    <div
-                        className="absolute inset-0 flex justify-center pointer-events-none"
-                        style={{ zIndex: 10 }}
-                    >
-                        <div className="relative w-full h-full flex justify-center">
-                            {/* Glow halo anchored behind the head and upper body */}
-                            <div
-                                className={`absolute top-[38%] flex items-center justify-center -translate-y-1/2 ${stylecss.neon_glow_entrance}`}
-                            >
-                                {/* Deep wide atmospheric neon blur */}
-                                <div className={stylecss.neon_ambient_glow}></div>
+                    {creative ? (
+                        <div
+                            className="absolute inset-0 flex justify-center pointer-events-none"
+                            style={{ zIndex: 10 }}
+                        >
+                            <div className="relative w-full h-full flex justify-center">
+                                {/* Glow halo anchored behind the head and upper body */}
+                                <div
+                                    className={`absolute top-[38%] flex items-center justify-center -translate-y-1/2 ${stylecss.neon_glow_entrance}`}
+                                >
+                                    {/* Deep wide atmospheric neon blur */}
+                                    <div className={stylecss.neon_ambient_glow}></div>
 
-                                {/* Saturated diffuse neon blue blur */}
-                                <div className={stylecss.neon_diffuse_glow}></div>
+                                    {/* Saturated diffuse neon blue blur */}
+                                    <div className={stylecss.neon_diffuse_glow}></div>
 
-                                {/* Vibrant electric core neon glow */}
-                                <div className={stylecss.neon_core_glow}></div>
+                                    {/* Vibrant electric core neon glow */}
+                                    <div className={stylecss.neon_core_glow}></div>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    ) : (
+                        <div className="portrait-wash" aria-hidden="true" />
+                    )}
 
                     {/* LAYER 1 — JANITH: sits BEHIND the person image */}
                     <div
@@ -120,7 +128,7 @@ function Mainpage() {
                                 width={960}
                                 height={1080}
                                 src={profile.portrait || '/favicon.png'}
-                                alt="Janith Warapitiya"
+                                alt={profile.firstName + ' ' + profile.lastName}
                                 priority
                                 className={`${stylecss.portrait} h-full w-auto object-contain object-bottom`}
                             />

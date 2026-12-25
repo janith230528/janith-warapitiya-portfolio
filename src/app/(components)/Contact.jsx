@@ -60,7 +60,7 @@ function ContactDetails() {
             <CardTitle title="Let&rsquo;s Connect" icon={MessagesSquare} />
             <dl className={profile.profile + ' ' + styles.details}>
                 {details.map(({ label, icon: Icon, color, value, href, copy }, index) => (
-                    <div key={label} className={profile.row} style={{ '--order': index + 1 }}>
+                    <div key={label} data-reveal-row="" className={profile.row} style={{ '--order': index + 1 }}>
                         <dt>
                             <span
                                 data-magnetic
@@ -103,7 +103,7 @@ function ContactDetails() {
             <p role="status" className="min-h-5 text-center text-xs text-sky-200">
                 {feedback}
             </p>
-            <div className={styles.availability} style={{ '--order': details.length + 1 }}>
+            <div data-reveal-row="" className={styles.availability} style={{ '--order': details.length + 1 }}>
                 <div className={styles.divider} aria-hidden="true" />
                 <p className={home.status + ' justify-center font-medium text-gold'}>
                     <span className={home.statusDot} aria-hidden="true" /> {person.availability}
@@ -114,7 +114,7 @@ function ContactDetails() {
                     ))}
                 </ul>
             </div>
-            <div className={home.actions + ' ' + styles.cvAction} style={{ '--order': details.length + 2 }}>
+            <div data-reveal-row="" className={home.actions + ' ' + styles.cvAction} style={{ '--order': details.length + 2 }}>
                 <DownloadCV />
             </div>
         </RevealBlock>
@@ -173,13 +173,13 @@ function ContactForm() {
                 {fields.map(({ label, ...props }, index) => {
                     const Field = props.name === 'message' ? 'textarea' : 'input';
                     return (
-                        <label key={props.name} className={styles.field} style={{ '--order': index + 1 }}>
+                        <label key={props.name} data-reveal-row="" className={styles.field} style={{ '--order': index + 1 }}>
                             <Field {...props} placeholder=" " required />
                             <span>{label}</span>
                         </label>
                     );
                 })}
-                <div className={home.actions + ' ' + styles.submit}>
+                <div data-reveal-row="" className={home.actions + ' ' + styles.submit}>
                     <button
                         type="submit"
                         data-magnetic
